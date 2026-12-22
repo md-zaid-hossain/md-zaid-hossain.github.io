@@ -1,0 +1,109 @@
+# Project page /projects/wireless-stethoscope-case/ · part no. MZH-P-015
+# key: used by the build, keep it
+'no': 15
+slug: wireless-stethoscope-case
+key: pcg-case
+title: Wireless stethoscope case
+crumb: WIRELESS STETHOSCOPE CASE
+tags:
+- 3D PRINTING
+- SOLIDWORKS · CREALITY PRINT
+- SEP TO NOV 2023
+lead: A two-part case that holds the microphone and Bluetooth electronics of a low-cost wireless stethoscope and joins them to a standard
+  chest piece. With Md. Shahriar Islam I took the requirements from Mahabur Rahman Fahim, worked out the shape, modelled both shells in
+  SOLIDWORKS and printed trial versions on an Ender-3 V2 Neo until the parts fitted. Fahim and his team later published the device at IEEE
+  ICEEICT 2024.
+card:
+  category: 3D PRINTING
+  filter: additive
+  title: Wireless Stethoscope Case
+  text: A two-shell case for a wireless stethoscope, modelled in SOLIDWORKS and printed on an Ender-3 V2 Neo.
+  tools:
+  - SOLIDWORKS
+  - Creality
+  - FDM print
+  image: media/cards/pcg-case.webp
+hero:
+  turntable: media/proj_pcg/turntable.webp
+  glb: GLB 0.04 MB
+  render: media/proj_pcg/hero.webp
+  render_label: PRINT
+  render_alt: The printed case joined to the stethoscope chest piece
+  model: media/proj_pcg/pcg.glb
+spec:
+- label: TYPE
+  value: Case design for a research device <em>· 3D printing</em>
+- label: FOR
+  value: <a class="pln" href="https://www.linkedin.com/in/mahabur-rahman-fahim-aa0230119/" target="_blank" rel="noopener">Mahabur Rahman Fahim</a>
+    <em>· Biomedical Engineering, KUET</em>
+- label: TEAM
+  value: <span style="white-space:nowrap">Md. Zaid Hossain</span>, <a class="pln" href="https://www.linkedin.com/in/md-shahriar-islam-9b7782258/"
+    target="_blank" rel="noopener">Md. Shahriar Islam</a>
+- label: OUR PART
+  value: Requirements, shape ideas, SOLIDWORKS model of both shells, trial prints
+- label: PRINTER
+  value: Ender-3 V2 Neo <em>· 0.4 mm nozzle, PLA 1.75 mm</em>
+- label: DATE
+  value: Sep to Nov 2023
+- label: PAPER
+  value: IEEE ICEEICT 2024, Dhaka <em>· Fahim et al.</em> <a class="evl" href="https://doi.org/10.1109/ICEEICT62016.2024.10534563"
+    target="_blank" rel="noopener">IEEE XPLORE ↗</a>
+stats:
+- value: '2'
+  label: printed shells
+- value: 43 × 63 mm
+  label: case footprint
+- value: 1 h 28 min
+  label: print of one shell
+- value: 0.04 MB
+  label: web 3D model
+sections:
+- kind: photos
+  tag: THE PRINT
+  title: The finished case
+  gid: pc-pr
+  photos:
+  - image: media/proj_pcg/print-1.webp
+    caption: The printed case joined to the chest piece
+  - image: media/proj_pcg/print-2.webp
+    caption: The label and the push button on the case
+- kind: steps
+  tag: HOW IT CAME TOGETHER
+  title: From requirements to the final case
+  note: The first version of the button shell was printed on 7 Oct 2023; the revised version (part 3.1) followed two days later.
+  steps:
+  - Requirements from Fahim
+  - Shape ideas
+  - Both shells in SOLIDWORKS
+  - Trial print
+  - Revised shell, part 3.1
+  - Final case
+- kind: photos
+  tag: IN SOLIDWORKS
+  title: Two shells and one revision
+  gid: pc-sw
+  photos:
+  - image: media/proj_pcg/sw-1.webp
+    caption: 'Part 2, inside: pockets and screw holes'
+  - image: media/proj_pcg/sw-2.webp
+    caption: 'Part 2, outside: the recess for the label'
+  - image: media/proj_pcg/sw-3.webp
+    caption: 'Part 3, first version, inside: pins and pockets'
+  - image: media/proj_pcg/sw-4.webp
+    caption: 'Part 3, first version, outside: the button cut-out'
+  - image: media/proj_pcg/sw-5.webp
+    caption: Part 3.1, revised after the trial print
+  - image: media/proj_pcg/sw-6.webp
+    caption: 'Part 3.1, outside'
+- kind: files
+  tag: MODEL FILES
+  title: What is in the folder
+  rows:
+  - label: MODEL
+    value: Assembly · 4 parts in SOLIDWORKS
+  - label: EXCHANGE
+    value: STL for parts 2, 3 and 3.1
+  - label: SLICING
+    value: G-code for the Ender-3 V2 Neo <em>· part 3, 1 h 28 min</em>
+  - label: WEB MODEL
+    value: GLB · 0.04 MB

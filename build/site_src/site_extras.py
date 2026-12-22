@@ -40,7 +40,42 @@ MENU_CSS = """
 @media (min-width:1180px){.hdr>.mnu{display:none!important}}
 @media (min-width:761px){.mnu .mnr{display:none}}   /* the header shows the accent buttons from 761 px, so not twice */
 @media (max-width:760px){.hdr .tog{zoom:.8}.hdr .menu{width:36px;height:36px}}
+/* menu panel look (Zaid, 22 Dec: one flat colour was dull). A: frosted glass over the page with a drawing grid and a soft accent glow.
+   B: a drawing sheet: grid, sheet border, title block and a slow gear watermark. The header drops its own blur while the menu is open,
+   so the panel's blur sees the page behind it. */
+.mnx:checked~.hdr{backdrop-filter:none;-webkit-backdrop-filter:none}
+.mnu.mA,.mnu.mB{border-top-color:var(--line2)}
+.mnu.mA{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  background-image:radial-gradient(90% 50% at 100% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),
+    radial-gradient(70% 40% at 0% 100%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),
+    linear-gradient(color-mix(in srgb,var(--strong) 6%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--strong) 6%,transparent) 1px,transparent 1px);
+  background-size:auto,auto,24px 24px,24px 24px}
+.mnu.mB{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background-image:linear-gradient(color-mix(in srgb,var(--acc) 10%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--acc) 10%,transparent) 1px,transparent 1px),
+    linear-gradient(color-mix(in srgb,var(--strong) 4%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--strong) 4%,transparent) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:-1px -1px}
+.mnu.mB:before{content:"";position:absolute;inset:8px;border:1px solid var(--line2);border-radius:4px;pointer-events:none}
+.mnu .mng{display:none}
+.mnu.mB .mng{display:block;position:absolute;right:-70px;bottom:70px;width:260px;height:260px;opacity:.06;pointer-events:none;animation:mngSpin 90s linear infinite}
+.mnu.mB .mng svg{width:100%;height:100%}.mnu.mB .mng path{fill:var(--strong)}
+@keyframes mngSpin{to{transform:rotate(360deg)}}
+.mnu .mnt{display:none}
+.mnu.mB .mnt{display:grid;grid-template-columns:auto 1fr auto;margin-top:auto;border:1px solid var(--line2);border-radius:4px;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted);background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.mnu.mB .mnt span{padding:7px 10px;white-space:nowrap}.mnu.mB .mnt span+span{border-left:1px solid var(--line2)}.mnu.mB .mnt b{color:var(--acc-t);font-weight:600}
+.mnu.mA .mnl a,.mnu.mB .mnl a{transition:background .25s ease,padding-left .25s ease}
+.mnu.mA .mnl a:hover,.mnu.mB .mnl a:hover{background:color-mix(in srgb,var(--strong) 5%,transparent);padding-left:18px}
+.mnx:checked~.hdr .mnu.mA .mnl a,.mnx:checked~.hdr .mnu.mB .mnl a{animation:mnIn .5s cubic-bezier(.2,.7,.2,1) both}
+.mnu .mnl a:nth-child(2){animation-delay:.04s}.mnu .mnl a:nth-child(3){animation-delay:.08s}.mnu .mnl a:nth-child(4){animation-delay:.12s}
+.mnu .mnl a:nth-child(5){animation-delay:.16s}.mnu .mnl a:nth-child(6){animation-delay:.2s}.mnu .mnl a:nth-child(7){animation-delay:.24s}
+@keyframes mnIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (min-width:761px){.mnu.mA,.mnu.mB{left:auto;width:440px;border-left:1px solid var(--line2);box-shadow:-24px 0 48px -24px rgba(0,0,0,.55)}
+  .mnu.mA .mnp,.mnu.mB .mnp{font-size:9px}.mnu.mA .mnp a+a:before,.mnu.mB .mnp a+a:before{margin:0 5px}}   /* small PC: a side drawer, not a full-width sheet */
+@media (prefers-reduced-motion:reduce){.mnu .mnl a,.mnu.mB .mng{animation:none!important}}
 """
+MENU_STYLE = "mA"   # proposal 22 Dec: "mA" glass or "mB" drawing sheet
 
 
 CVBTN = SP.BTN_CV.replace('class="bkb"', 'class="bkb mncv"')
@@ -49,9 +84,11 @@ CVBTN = SP.BTN_CV.replace('class="bkb"', 'class="bkb mncv"')
 def menu_sheet(current=None, theme="dark"):
     links = "".join(f'<a href="#"{" class=on aria-current=page" if n == current else ""}><i>{i:02d}</i>{n}<b>→</b></a>' for i, n in enumerate(NAV, 1))
     prof = "".join(f'<a href="{u}">{t.upper()}</a>' for u, t in PROF)
-    return (f'<div class="mnu" id="mnu"><nav class="mnl" aria-label="Main">{links}</nav>'
+    extra = (f'<span class="mng" aria-hidden="true">{H.PINION_SW}</span>'
+             '<div class="mnt" aria-hidden="true"><span>MZH · MENU</span><span>SHEET 1 OF 1</span><span><b>REV.</b> 2026.11</span></div>') if MENU_STYLE == "mB" else ""
+    return (f'<div class="mnu{(" " + MENU_STYLE) if MENU_STYLE else ""}" id="mnu"><nav class="mnl" aria-label="Main">{links}</nav>'
             f'<div class="mnr"><span class="mnk">ACCENT COLOUR</span>{H.swatches(theme)}</div>'
-            f'{CVBTN}<div class="mnp">{prof}</div></div>')
+            f'{CVBTN}<div class="mnp">{prof}</div>{extra}</div>')
 
 
 def add_menu(html, current=None, theme="dark"):

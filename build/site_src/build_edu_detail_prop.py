@@ -230,6 +230,17 @@ details.ec-c summary span.esl,.enx .sm span.esl{display:block;margin-top:3px;fon
 .epj .eph2 img.im2{width:62%;opacity:.92}
 .epj .eph2 .lb{position:absolute;left:12px;top:10px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted)}
 .epj .eph2 .lb2{position:absolute;left:12px;bottom:10px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted)}
+/* term project with the presentation photo (Zaid, 22 Dec): photo on top, prototype and CAD side by side under it */
+.epj .eph3{display:flex;flex-direction:column;border-right:1px solid var(--line2);min-width:0}
+.epj .epp{position:relative;display:block;flex:1 1 auto;min-height:260px;overflow:hidden;cursor:zoom-in;border-bottom:1px solid var(--line2);background:#15181E}
+.epj .epp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s ease}
+.epj .epp:hover img{transform:scale(1.03)}
+.epj .epp .lb{position:absolute;left:10px;top:10px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#fff;background:rgba(12,15,20,.72);padding:4px 8px;border-radius:5px}
+.epj .epd{display:grid;grid-template-columns:1fr 1fr}
+.epj .eph3 .eph2{border-right:0;padding:34px 14px 16px;min-height:190px;justify-content:center}
+.epj .eph3 .eph2+.eph2{border-left:1px solid var(--line2)}
+.epj .eph3 .eph2 img.im1{width:92%}
+.epj .eph3 .eph2 img.im2{width:84%}
 .epj .tx{padding:20px 22px}
 .epj .tg{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted)}
 .epj h3{font-size:21px;margin:8px 0 0}
@@ -292,7 +303,8 @@ details.ec-c summary span.esl,.enx .sm span.esl{display:block;margin-top:3px;fon
 @media (max-width:960px){.erec.e2{grid-template-columns:118px minmax(0,1fr)}.erec.e2>span:nth-child(4n+3){padding-left:0}.erec.e2>span:nth-child(4n+2){padding-right:0}.efg{grid-template-columns:1fr 1fr}.eths{grid-template-columns:1fr}.eths .evd{border-right:0;border-bottom:1px solid var(--line2)}.dnote{grid-template-columns:1fr}.edw{grid-template-columns:1fr;gap:0}
   .eix{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;border-left:0;margin-bottom:28px}
   .eix .ixh{display:none}.eix .ixs{display:none!important}.eix .ixg{display:contents}.eix .ixl{border:1px solid var(--line)!important;border-radius:999px;padding:5px 11px;margin:0}.eix .ixl.ion{border-color:var(--acc-t)!important}
-  .erw,.elow,.epj{grid-template-columns:1fr}.epj .eph2{border-right:0;border-bottom:1px solid var(--line2)}}
+  .erw,.elow,.epj{grid-template-columns:1fr}.epj .eph2{border-right:0;border-bottom:1px solid var(--line2)}
+  .epj .eph3{border-right:0;border-bottom:1px solid var(--line2)}.epj .eph3 .eph2{border-bottom:0;min-height:150px}.epj .epp{min-height:0;aspect-ratio:4/3}}
 @media (max-width:760px){
   .ph{padding-top:28px}.ph .h1{font-size:26px!important}.ph .lead{font-size:15px!important}
   .dopt{margin-top:28px;padding:16px 10px 22px}
@@ -568,10 +580,24 @@ def thesis():
     <div class="emore">Other papers written during the degree: Array (2026) · IEEE QPAIN (2025) · ICMERE (2025) · <a href="#">RESEARCH PAGE →</a></div>"""
 
 
+TP_PHOTO = "/_blob/7782aa4cc58ee34687d7dee78103571f"   # gallery c3-1: presenting the term project (Zaid, 22 Dec)
+
+
+def tp_figs():
+    """Term project pictures: the presentation photo on top, the built prototype and the CAD model side by side under it."""
+    if not TP_PHOTO:
+        return (f'<div class="eph2"><span class="lb">FIG. 01 · BUILT PROTOTYPE</span><img class="im1" src="{B['tp']}" alt="Weight-based sorting machine prototype">'
+                f'<img class="im2" src="{B['tpcad']}" alt="CAD model of the sorting machine"><span class="lb2">FIG. 02 · CAD MODEL</span></div>')
+    alt = "Presenting the weight-based sorting machine at the term project presentation"
+    _LB.append(f'<input type="checkbox" class="elbc" id="lb-tppres"><label class="elb" for="lb-tppres"><img src="{TP_PHOTO}" alt="{alt}"><span>CLOSE ×</span></label>')
+    return (f'<div class="eph3"><label class="epp" for="lb-tppres"><img src="{TP_PHOTO}" alt="{alt}"><span class="lb">FIG. 01 · THE PRESENTATION · JUN 2024</span></label>'
+            f'<div class="epd"><div class="eph2"><span class="lb">FIG. 02 · PROTOTYPE</span><img class="im1" src="{B['tp']}" alt="Weight-based sorting machine prototype"></div>'
+            f'<div class="eph2"><span class="lb">FIG. 03 · CAD MODEL</span><img class="im2" src="{B['tpcad']}" alt="CAD model of the sorting machine"></div></div></div>')
+
+
 def term_project():
     return f"""<div class="epj">
-      <div class="eph2"><span class="lb">FIG. 01 · BUILT PROTOTYPE</span><img class="im1" src="{B['tp']}" alt="Weight-based sorting machine prototype">
-        <img class="im2" src="{B['tpcad']}" alt="CAD model of the sorting machine"><span class="lb2">FIG. 02 · CAD MODEL</span></div>
+      {tp_figs()}
       <div class="tx"><div class="tg">TERM PROJECT · IPE 4002 · JUN 2024</div>
         <h3>Weight-based sorting machine</h3>
         <p>A low-cost prototype that weighs each item on a load cell, moves it on a small conveyor and pushes it into the right bin with servo arms, so small parts are sorted without manual checking.</p>

@@ -15,6 +15,7 @@ LINKS = {
     "Md. Saiful Islam Seam": KU + "seam", "M. S. I. Seam": KU + "seam", "S. I. Seam": KU + "seam",
     "Md Al Amin": KU + "m.alamin", "M. A. Amin": KU + "m.alamin",
     "Tonoy Chowdhury": MIST_TONOY,
+    "Mahabur Rahman Fahim": LI + "mahabur-rahman-fahim-aa0230119/",
 }
 
 CSS = (".pln{color:inherit;border-bottom:1px dotted var(--line2);transition:color .25s ease,border-color .25s ease}"

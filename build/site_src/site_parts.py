@@ -10,7 +10,7 @@ import or_figs4 as OR4
 
 SOFTWARE = {"SOLIDWORKS", "KeyShot", "Creality", "Creality Slicer", "Bambu Studio", "Fusion 360", "3DEXPERIENCE", "AutoCAD"}
 PARTNO = {k: i + 1 for i, k in enumerate(["foil-plant", "distillation", "ev-station", "headstock", "gear-holder", "pin-locator",
-                                           "vice", "haas-vf2", "rotor", "differential", "quadcopter", "servo", "payloader", "bicycle"])}
+                                           "vice", "haas-vf2", "rotor", "differential", "quadcopter", "servo", "payloader", "bicycle", "pcg-case"])}
 
 
 def gear_icon(size=14):
@@ -42,7 +42,8 @@ def hero_figure(gear_html):
 PAGES = {"ev-station": "/projects/ev-charging-station/", "foil-plant": "/projects/aluminium-foil-plant/", "rotor": "/projects/dc-motor-rotor/", "differential": "/projects/car-differential/",
          "quadcopter": "/projects/quadcopter-drone/", "servo": "/projects/servo-motor/", "bicycle": "/projects/bicycle/", "payloader": "/projects/payloader/", "gear-holder": "/projects/gear-pinion-phone-holder/", "headstock": "/projects/lathe-headstock-gearbox/",
          "pin-locator": "/projects/3-2-1-pin-locator/", "vice": "/projects/bench-vice/",
-         "distillation": "/projects/distillation-plant/", "haas-vf2": "/projects/haas-vf2-cnc-milling/"}
+         "distillation": "/projects/distillation-plant/", "haas-vf2": "/projects/haas-vf2-cnc-milling/",
+         "pcg-case": "/projects/wireless-stethoscope-case/"}
 
 
 def part_card(key, cat, title, tags, img_html):
@@ -118,7 +119,9 @@ BASE_CSS = """
 .pcx .spec{margin:8px 20px 18px}
 .pcx:hover .ph2{border-bottom-color:var(--line2)}
 /* footer: revision table + factory beside it */
-.ftr.ftrx .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px;padding-top:26px;align-items:end}
+.ftr.ftrx .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding-top:18px;padding-bottom:20px;align-items:end}
+.ftrx .fs3{height:140px;width:auto;max-width:100%;margin-left:auto;overflow:hidden}   /* Zaid 22 Dec: footer more compact */
+@media (max-width:760px){.ftrx .fs3{height:96px;margin:0 auto}}
 .ftr.ftrx nav{justify-self:end}
 /* footer profile links: dot separators between words */
 .ftr nav{align-items:center;column-gap:13px!important}
@@ -135,11 +138,11 @@ BASE_CSS = """
 .ftrx .fsc{align-self:end;min-width:0}
 .ftrx .revs{align-self:end;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--surface)}
 .ftrx .revs table{width:100%;border-collapse:collapse;font-size:13.5px}
-.ftrx .revs th{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--muted);text-align:left;padding:8px 14px;border-bottom:1px solid var(--line2)}
-.ftrx .revs td{padding:8px 14px;border-top:1px solid var(--line);color:var(--text)}
+.ftrx .revs th{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--muted);text-align:left;padding:6px 14px;border-bottom:1px solid var(--line2)}
+.ftrx .revs td{padding:6px 14px;border-top:1px solid var(--line);color:var(--text)}
 .ftrx .revs td.r{font:700 13px 'IBM Plex Mono',monospace;color:var(--acc-t);width:56px}
 .ftrx .revs td.d{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--body);white-space:nowrap;width:96px}
-.ftrx .revs .all{display:block;padding:8px 14px;border-top:1px solid var(--line);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--acc-t)}
+.ftrx .revs .all{display:block;padding:6px 14px;border-top:1px solid var(--line);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--acc-t)}
 /* projects header with the printer */
 .phg{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px;align-items:center}
 .phf{overflow:hidden}
@@ -198,7 +201,7 @@ BASE_CSS = """
   /* spacing */
   .zh .sec{padding-top:52px!important}
   .zh .sh{margin-bottom:16px!important}
-  .zh .hin{padding:28px 0 20px!important;gap:18px!important}
+  .zh .hin{padding:12px 0 18px!important;gap:18px!important}
   .zh .hc{gap:16px!important}
   .zh .hcy.solo .stg{height:340px!important}
   .zh .hcy .sl2 .hsv{padding:0 4px}
@@ -214,7 +217,7 @@ BASE_CSS = """
   .zh .th{height:160px!important}
   .zh .more-card{min-height:0!important;padding:28px 20px!important}
   .zh .feat .fi{min-height:190px!important}
-  .zh .ftr{margin-top:48px!important}
+  .zh .ftr{margin-top:28px!important}
   .zh .ctx{padding:22px 18px!important;gap:22px!important}
   .zh .cact{margin-top:18px!important}
   .zh .pub{padding:16px 18px!important}
@@ -307,6 +310,19 @@ CONTACT_CSS = """
 .inst2:hover .ih span:first-child{color:var(--acc-t)}
 .inst2 .ih span{transition:color .25s}
 @media (max-width:960px){.ctx.ctx>.inst2{justify-self:center;width:100%;max-width:440px}}
+/* Zaid 22 Dec: no centred narrow card on medium screens; map and clock side by side across the full width */
+@media (min-width:761px) and (max-width:960px){
+  .ctx.ctx>.inst2{max-width:none;justify-self:stretch;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 22px;align-items:center}
+  .ctx.ctx>.inst2 .ih{grid-column:1/-1}
+  .ctx.ctx>.inst2 .tmrow{grid-template-columns:1fr;justify-items:center;gap:12px;border-top:0;padding-top:0}
+  .ctx.ctx>.inst2 .tmtx{justify-self:stretch}
+}
+/* Zaid 22 Dec: on phones the map is a little shorter (2:1), trimming sea and land at the top and bottom edges */
+@media (max-width:760px){.inst2 .mapw{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:6px}.inst2 .mapw .bdmap{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%)}}
+/* Contact from the menu: the whole contact panel lands in view under the header */
+#s-contact{scroll-margin-top:106px}
+@media (max-width:1179px){#s-contact{scroll-margin-top:92px}}
+@media (max-width:760px){#s-contact{scroll-margin-top:52px}}
 @media (prefers-reduced-motion:reduce){.inst2,.inst2 .bdmap .pin .ring{transition:none}.inst2:hover{transform:none}}
 @media (max-width:760px){.inst2 .tmtx .stt>span{white-space:normal}.ctx .focus2 .fc{white-space:normal}.inst2{max-width:100%;min-width:0}.inst2 .ih{white-space:normal;flex-wrap:wrap}.ctx .csheet>span{min-width:0}.ctx .csheet a.plk{margin-right:10px}.tmrow{grid-template-columns:112px 1fr;gap:12px}.tmrow .dial{width:112px;height:112px}.tmtx .dig b{font-size:28px}.inst2 .tmtx .ih2{font-size:10.5px;white-space:nowrap;letter-spacing:.06em}.inst2 .tmtx .stt{font-size:12.5px}}
 .focus2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
@@ -363,9 +379,9 @@ CONTACT_CSS = """
 .inst .stt b{color:var(--strong);font-weight:600}
 .inst .yt{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--muted);text-align:center}
 .ctx{padding:26px 20px;gap:28px}.ctx .h2{font-size:26px}
-.csheet{grid-template-columns:96px 1fr}
+.csheet{grid-template-columns:max-content 1fr}.csheet>span.k{padding-right:18px}   /* Zaid 22 Dec: the key column fits WORK EMAIL */
 @media (max-width:960px){.ctx{grid-template-columns:1fr}.inst{max-width:340px}}
-@media (max-width:760px){.ctx{padding:26px 20px;gap:28px}.ctx .h2{font-size:26px}.csheet{grid-template-columns:96px 1fr}}
+@media (max-width:760px){.ctx{padding:26px 20px;gap:28px}.ctx .h2{font-size:26px}.csheet{grid-template-columns:max-content 1fr}.csheet>span.k{padding-right:10px}}
 """
 
 BTN_CV = '<a class="bkb" href="#"><s></s><s></s><s></s><s></s><span>DOWNLOAD CV</span><i>↓</i></a>'
@@ -391,6 +407,7 @@ def contact(clock):
           <div class="focus2"><span class="fc">Operations research</span><span class="fc">Ergonomics &amp; worker safety</span><span class="fc">Additive manufacturing</span><span class="fc open" title="Open to other fields: tell me what you have in mind">+ your field · open to discuss</span></div>
           <div class="csheet">
             <span class="k">EMAIL</span><span><span class="em">mdzaideng@gmail.com</span><button type="button" class="cp2" title="Copy email address">COPY</button></span>
+            <span class="k">WORK EMAIL</span><span><span class="em">zaidhossain@iat.buet.ac.bd</span><button type="button" class="cp2" title="Copy email address">COPY</button></span>
             <span class="k">BASED IN</span><span>Dhaka, Bangladesh <em>· GMT+6</em></span>
             <span class="k">REPLIES</span><span>Fajr to Asr, Dhaka time <em>· today {c["fajr"]} to {c["asr"]}</em></span>
             <span class="k">PROFILES</span><span><a class="plk" href="https://www.linkedin.com/in/md-zaid-hossain">LINKEDIN ↗</a><a class="plk" href="https://orcid.org/0009-0003-3301-3609">ORCID ↗</a><a class="plk" href="https://scholar.google.com/citations?user=Fu6JmxIAAAAJ">SCHOLAR ↗</a></span>

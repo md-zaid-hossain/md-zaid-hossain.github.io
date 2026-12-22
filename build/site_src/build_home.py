@@ -118,7 +118,7 @@ body{margin:0;background:var(--bg)}
 
 /* hero: static page backdrop shows through; right column = live gear figure */
 .hero{position:relative}
-.hin{position:relative;z-index:2;padding:88px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center}
+.hin{position:relative;z-index:2;padding:40px 0 64px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center}
 .hc{display:flex;flex-direction:column;align-items:flex-start;gap:26px;min-width:0}
 .hfig{position:relative}
 .rev{position:relative;padding:8px 14px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}
@@ -195,7 +195,14 @@ body{margin:0;background:var(--bg)}
 .pubfoot b{font-weight:600;color:var(--body)}
 
 /* projects */
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (min-width:1200px){   /* four narrower cards: tighter labels so part number, category and spec rows stay on one line */
+  .pgrid .pcx .ph2{font-size:11px;letter-spacing:.03em;padding:11px 16px;gap:8px}
+  .pgrid .pcx h3{padding:13px 16px 4px;font-size:18px}
+  .pgrid .pcx .spec{margin:8px 16px 16px;grid-template-columns:78px 1fr}
+  .pgrid .pcx .spec>span{font-size:13px}.pgrid .pcx .spec>span.k{font-size:10.5px;letter-spacing:.06em}
+}
+@media (max-width:1199px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc{overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .pc:hover{border-color:var(--acc);transform:translateY(-2px)}
 .th{position:relative;height:200px;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--hatch) 1px,transparent 1px),linear-gradient(90deg,var(--hatch) 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -285,7 +292,7 @@ body{margin:0;background:var(--bg)}
 .cta .act .btn{width:100%}
 
 /* footer */
-.ftr{position:relative;margin-top:104px;border-top:1px solid var(--line);background:var(--header)}
+.ftr{position:relative;margin-top:48px;border-top:1px solid var(--line);background:var(--header)}
 .ftr .wrap{display:grid;grid-template-columns:1fr auto auto;gap:32px;align-items:center;padding-top:28px;padding-bottom:28px}
 .ftr .cp{font-size:14px;color:var(--muted)}
 .ftr .cp b{font-weight:600;color:var(--strong)}
@@ -306,7 +313,7 @@ body{margin:0;background:var(--bg)}
   .hdr .wrap{height:64px}
   .nav,.cvbtn,.sw{display:none}
   .menu{display:flex}
-  .hin{padding:48px 0 40px;grid-template-columns:1fr;gap:36px}
+  .hin{padding:28px 0 36px;grid-template-columns:1fr;gap:36px}
   .hfig{max-width:340px;width:100%;margin:0 auto}
   .hc{gap:20px}
   .rev{font-size:11.5px;letter-spacing:.06em}
@@ -349,7 +356,7 @@ body{margin:0;background:var(--bg)}
   .tbn{padding:16px 20px}
   .cta{grid-template-columns:1fr;padding:28px 22px;gap:24px}
   .cta .h2{font-size:26px}
-  .ftr{margin-top:72px}
+  .ftr{margin-top:36px}
   .ftr .wrap{grid-template-columns:1fr;gap:16px}
 }
 """
@@ -586,6 +593,7 @@ def page(theme, title, polish=True, scroll=None):  # readability polish approved
 
     projects = "".join([
         project("COMPETITION · ENERGY FEST 1.0", "EV Charging Station", "Multi-purpose charging station for urban streets, with a solar canopy, CCS port, seating and safety systems.", ["SOLIDWORKS", "KeyShot"], "ev-station"),
+        project("3D PRINTING", "Wireless Stethoscope Case", "Two-shell case for a wireless stethoscope, modelled in SOLIDWORKS and printed on an Ender-3 V2 Neo.", ["SOLIDWORKS", "Creality", "FDM print"], "pcg-case"),
         project("3D PRINTING", "Gear-Pinion Phone Holder", "Designed for printing. Modelled in SOLIDWORKS, sliced in Creality and printed on an Ender-3 V2 Neo.", ["SOLIDWORKS", "Creality Slicer", "FDM print"], "gear-holder"),
         project("MACHINE TOOLS · IPE 4126", "Lathe Head-stock Gearbox", "Speed gearbox modelled from the lab lathe: gear train, shafts and housing.", ["SOLIDWORKS", "Gear design"], "headstock"),
     ])
