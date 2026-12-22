@@ -258,7 +258,7 @@ certificate_groups:
   number: '2.4'
   title: COURSES
   short: Courses
-  count: 4
+  count: 3  # 6 cards, 3 a row (two Coursera project certificates removed, Zaid 24 Nov)
   certificates:
   - key: udemy-sw
     code: UDEMY
@@ -294,15 +294,6 @@ certificate_groups:
     date: 5 MAR 2024
     links: []
     image: media/awards/aw-sl-python.webp
-  - key: cp-python
-    code: PROJECT
-    name: Create Your First Python Program
-    issuer: UST · Coursera Project Network
-    date: 21 FEB 2024
-    links:
-    - label: VERIFY ↗
-      url: https://www.coursera.org/account/accomplishments/verify/ZXWNP7RTD5K7
-    image: media/awards/aw-cp-python.webp
   - key: ms-excel
     code: MICROSOFT
     name: Work Smarter with Microsoft Excel
@@ -312,15 +303,6 @@ certificate_groups:
     - label: VERIFY ↗
       url: https://www.coursera.org/account/accomplishments/verify/HNXDLTRZMWM3
     image: media/awards/aw-ms-excel.webp
-  - key: cp-excel
-    code: PROJECT
-    name: Introduction to Data Analysis using Microsoft Excel
-    issuer: Coursera Project Network
-    date: 30 AUG 2023
-    links:
-    - label: VERIFY ↗
-      url: https://www.coursera.org/account/accomplishments/verify/4NRQWNG3ZDBA
-    image: media/awards/aw-cp-excel.webp
   - key: ostad-sw
     code: OSTAD
     name: Product Design with SolidWorks

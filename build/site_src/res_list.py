@@ -3,6 +3,7 @@
 Year · type line · title · venue · full author list (only Zaid in bold) · journal metrics · quiet links.
 Journal metrics: Impact Factor (JCR) and CiteScore (Scopus), June 2026 releases. Update once a year."""
 
+import people as PL
 ME = "Md. Zaid Hossain"
 PUBS = [  # year, kind, tier, first author?, title, venue, publisher, authors, doi, impact factor, citescore
     ("2026", "JOURNAL", "Q1", True,
@@ -62,6 +63,7 @@ CSS = """
   .rcl .rnt{padding:10px 8px 6px;line-height:1.6}
 }
 """
+CSS += PL.CSS + "\n"
 
 
 def html():
@@ -71,7 +73,7 @@ def html():
         metrics = (f'<div class="rmt"><span>IF <b>{jif}</b></span><span>CITESCORE <b>{cs}</b></span></div>'
                    if jif else "")
         rows += (f'<div class="rit"><div class="ryr">{year}</div><div><div class="rtg">{tag}</div><h3>{title}</h3>'
-                 f'<div class="rvn">{venue} · {pub}</div><div class="rau">{auth.replace(ME, f"<b>{ME}</b>")}</div></div>'
+                 f'<div class="rvn">{venue} · {pub}</div><div class="rau">{PL.names(auth, wrap=lambda x: f'<span style="white-space:nowrap">{x}</span>')}</div></div>'
                  f'<div class="rrs">{metrics}<div class="rlk"><a href="https://doi.org/{doi}" target="_blank" rel="noopener">DOI ↗</a>'
                  f'<a href="https://doi.org/{doi}" target="_blank" rel="noopener">PDF</a>'
                  f'<a href="#" data-cite="{auth} ({year}). {title}. {venue}. https://doi.org/{doi}">CITE</a></div></div></div>')

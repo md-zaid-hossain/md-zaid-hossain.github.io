@@ -19,6 +19,7 @@ CSS = """
 .rza{margin-top:3px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .rza b{color:var(--strong);font-weight:600}
 .rzau{white-space:nowrap}
+.pln{color:inherit;border-bottom:1px dotted var(--line2);transition:color .25s ease,border-color .25s ease}.pln:hover{color:var(--acc-t);border-bottom-color:var(--acc-t)}
 .rzs{margin:16px 0 0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .rzs>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .rzs dt{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted);padding-top:2px}
@@ -94,9 +95,16 @@ LB = []
 
 def authors(s):
     """Author list; each name kept whole on one line, Zaid in bold."""
+    import people as PL
     head, _, tail = s.partition(" · ")
-    out = ", ".join(f'<span class="rzau">{"<b>" + n + "</b>" if n == R.ME else n}</span>' for n in head.split(", "))
-    return out + (f" · {tail}" if tail else "")
+    return PL.names(head, R.ME, lambda x: f'<span class="rzau">{x}</span>') + (f" · {tail}" if tail else "")
+
+
+def note_who(o):
+    """'Lecturer at MIST' after Tonoy's name, MIST linked to his faculty page."""
+    import people as PL
+    n = o.get("who_note")
+    return ', <span class="rzau">' + n.replace("MIST", PL.a("MIST", url=PL.MIST_TONOY)) + "</span>" if n else ""
 
 
 def tagline(p):
@@ -131,11 +139,12 @@ def media(p):
                       f'<p class="rzcp"><b>STUDY VIDEO</b> · {p["vidcap"]}</p>'))
     lb(f"lb-{k}-how", R.B[p["how"]], p["howcap"])
     views.append(("HOW", f'<label class="rzfr" for="lb-{k}-how"><img src="{R.B[p["how"]]}" alt="{p["howcap"]}"></label>'
-                  f'<p class="rzcp">{capt(p["howcap"])}{lic} · click to enlarge</p>'))
+                  f'<p class="rzcp">{capt(p["howcap"])}{lic}</p>'))
     lb(f"lb-{k}-res", R.B[p["fig"]], p["figcap"])
     views.append(("RESULT", f'<label class="rzfr" for="lb-{k}-res"><img src="{R.B[p["fig"]]}" alt="{p["figcap"]}"></label>'
-                  f'<p class="rzcp">{capt(p["figcap"])}{lic} · click to enlarge</p><p class="rzlk"><b>WHAT TO SEE</b>{p["look"]}</p>'))
-    ins = "".join(f'<input type="radio" class="rzr v{i+1}" name="mv-{k}" id="mv-{k}-{i+1}"{" checked" if i == 0 else ""}>' for i in range(len(views)))
+                  f'<p class="rzcp">{capt(p["figcap"])}{lic}</p><p class="rzlk"><b>WHAT TO SEE</b>{p["look"]}</p>'))
+    first = [n for n, _ in views].index(p["open"]) if p.get("open") else 0
+    ins = "".join(f'<input type="radio" class="rzr v{i+1}" name="mv-{k}" id="mv-{k}-{i+1}"{" checked" if i == first else ""}>' for i in range(len(views)))
     tabs = '<div class="rztb">' + "".join(f'<label for="mv-{k}-{i+1}" class="rzu{i+1}">{n}</label>' for i, (n, _) in enumerate(views)) + "</div>"
     pans = '<div class="rzpn">' + "".join(f'<div class="rzp rzq{i+1}">{h}</div>' for i, (_, h) in enumerate(views)) + "</div>"
     return f'<div class="rzmd">{ins}{tabs}{pans}</div>'
@@ -170,7 +179,7 @@ def ongoing(o):
       <article class="rzo">
         <div class="rztg"><em>{o['tag']}</em></div>
         <h3 style="margin:8px 0 0;font:600 17px/1.4 'Space Grotesk',sans-serif;color:var(--strong)">{o['title']}</h3>
-        <div class="rza">{authors(o['who'])}</div>
+        <div class="rza">{authors(o['who'])}{note_who(o)}</div>
         <p>{o['text']}</p>{strip(o)}
         {nums(o['nums'])}
         <p class="rzn">{o['note']}</p>{link(o)}

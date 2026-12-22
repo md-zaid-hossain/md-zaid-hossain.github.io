@@ -278,7 +278,8 @@ def to_experience(X):
         roles.append(q)
     return dict(roles=roles, client_jobs=[dict(year=a, job=b, delivered=c) for a, b, c in X.JOBS],
                 campus=plain(X.CAMPUS), training=plain(X.TRAINING),
-                photos={k: [dict(image=a, step=b, caption=c) for a, b, c in v] for k, v in X.PHOTOS.items()})
+                photos={k: [dict(image=a, step=b, caption=c) for a, b, c in v] for k, v in X.PHOTOS.items()},
+                featured=plain(getattr(X, "FEATURED", {})))
 
 
 @functools.cache
@@ -292,7 +293,8 @@ def load_experience():
     photos = {k: [(p["image"], p["step"], p["caption"]) for p in v] for k, v in d["photos"].items()}
     return dict(ROLES=roles, JOBS=[(j["year"], j["job"], j["delivered"]) for j in d["client_jobs"]],
                 CAMPUS=d["campus"], TRAINING=d["training"], PHOTOS=photos,
-                CNC_PHOTOS=photos.get("cnc", []), BOOTCAMP_PHOTOS=photos.get("bootcamp", []))
+                CNC_PHOTOS=photos.get("cnc", []), BOOTCAMP_PHOTOS=photos.get("bootcamp", []),
+                FEATURED={k: list(v) for k, v in (d.get("featured") or {}).items()})
 
 
 # ---------------------------------------------------------------- education
@@ -302,7 +304,7 @@ def _school(groups, subjects, extra):
 
 def to_education(E):
     return dict(
-        terms=[dict(key=a, label=b, period=c) for a, b, c in E.TERMS],
+        terms=[dict(key=a, label=b, period=c, credits=E.TERM_CREDITS.get(a)) for a, b, c in E.TERMS],
         areas=[dict(key=a, label=b) for a, b in E.AREAS],
         courses=[dict(term=a, code=b, title=c, area=d, kind=e, topics=list(f)) for a, b, c, d, e, f in E.COURSES],
         teachers={k: dict(name=v[0], profile=v[1], active=v[2]) for k, v in E.T.items()},
@@ -316,6 +318,7 @@ def load_education():
     d = read("education.yml")
     out = dict(
         TERMS=[(t["key"], t["label"], t["period"]) for t in d["terms"]],
+        TERM_CREDITS={t["key"]: str(t.get("credits", "")) for t in d["terms"]},
         AREAS=[(a["key"], a["label"]) for a in d["areas"]],
         COURSES=[(c["term"], c["code"], c["title"], c["area"], c.get("kind") or "", list(c.get("topics") or [])) for c in d["courses"]],
         T={k: (v["name"], v["profile"], v.get("active", True)) for k, v in d["teachers"].items()},

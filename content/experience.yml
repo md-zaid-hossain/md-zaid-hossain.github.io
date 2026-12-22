@@ -28,9 +28,8 @@ roles:
   - Diagnosed machine and print faults to cut machine downtime and keep projects on time.
   - Worked around the lab's 3D printers, CNC machines and laser cutter.
   tools: FDM 3D printers · slicers · CNC · laser cutter · SOLIDWORKS · Fusion 360
-  links:
-  - label: Certificate of Achievement on the Education page
-    url: '#'
+  links: []
+  cert: Certificate of Achievement  # shown inside this card; FabLab is not repeated under campus (Zaid, 24 Nov)
 - key: free
   start: '2023'
   end: null
@@ -96,27 +95,22 @@ client_jobs:
 - year: '2023'
   job: Wooden aquarium stand
   delivered: Assembly with STEP export and images
-campus:
-- when: OCT 2024
-  title: Dining Manager
-  org: Amar Ekushey Hall, KUET
-  text: 'Ran the hall dining: meal planning, purchasing and the budget, service, and keeping residents informed.'
+campus:  # newest recognition first; the Dining Manager card (no certificate) last, full width (Zaid, 24 Nov)
+- when: AUG 2025
+  title: Award of Excellence and Certificate of Contribution
+  org: Directorate of Students' Welfare (DSW), KUET
+  text: The Award of Excellence crest, and a Certificate of Contribution for outstanding contribution and dedication to extracurricular activities.
+  cert: Certificate of Contribution
 - when: '2024'
   title: Hall Committee Member · Mosque Committee
   org: Amar Ekushey Hall, KUET
   text: Member of the Amar Ekushey Hall committee 2024, serving on the mosque committee and in student affairs; recognised with a Certificate
     of Recognition (Sep 2025).
   cert: Certificate of Recognition
-- when: MAR 2024 → SEP 2025
-  title: FabLab student operator and volunteer
-  org: FabLab, KUET
-  text: 'Beyond the operator role: helped run the lab as a volunteer after the certified year ended; recognised with a Certificate of Achievement.'
-  cert: Certificate of Achievement
-- when: AUG 2025
-  title: Award of Excellence and Certificate of Contribution
-  org: Directorate of Students' Welfare (DSW), KUET
-  text: The Award of Excellence crest, and a Certificate of Contribution for outstanding contribution and dedication to extracurricular activities.
-  cert: Certificate of Contribution
+- when: OCT 2024
+  title: Dining Manager
+  org: Amar Ekushey Hall, KUET
+  text: 'Ran the hall dining: meal planning, purchasing and the budget, service, and keeping residents informed.'
 training:
 - when: SEP 2025
   title: CNC and CAM on a HAAS VF-2 milling machine
@@ -186,3 +180,7 @@ photos:
   - image: media/exp/exp-bootcamp-task4-hybrid-surface.webp
     step: TASK 4
     caption: Hybrid surface and solid modelling
+# photos shown before ALL n PHOTOS (position in the list, from 0): 2 on phones, 3 on tablets, 4 (one full row) on wide screens (Zaid, 24 Nov)
+featured:
+  cnc: [3, 11, 1, 7]
+  bootcamp: [0, 1, 3, 2]

@@ -539,6 +539,9 @@ content:
     - name: abstract
       label: Abstract
       type: text
+    - name: open
+      label: Open
+      type: string
     - name: pdf
       label: Paper PDF
       type: string
@@ -555,6 +558,9 @@ content:
       type: text
     - name: who
       label: Who
+      type: string
+    - name: who_note
+      label: Who note
       type: string
     - name: text
       label: Text
@@ -573,6 +579,13 @@ content:
     - name: note
       label: Note
       type: text
+    - name: strip
+      label: Strip
+      type: image
+      list: true
+    - name: link
+      label: Link
+      type: string
     list: true
   - name: figures
     label: Figures
@@ -659,6 +672,9 @@ content:
         label: Link
         type: string
       list: true
+    - name: cert
+      label: Cert
+      type: string
     list: true
   - name: client_jobs
     label: Client jobs
@@ -745,6 +761,19 @@ content:
       - name: caption
         label: Caption
         type: string
+      list: true
+  - name: featured
+    label: Featured
+    hidden: true
+    type: object
+    fields:
+    - name: cnc
+      label: Cnc
+      type: number
+      list: true
+    - name: bootcamp
+      label: Bootcamp
+      type: number
       list: true
 - name: site
   label: Site settings

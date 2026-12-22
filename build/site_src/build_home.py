@@ -666,7 +666,7 @@ def page(theme, title, polish=True, scroll=None):  # readability polish approved
       <div class="cgrid">
         <a class="card cr" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-3WTCQ4G7A5"><span class="crk">CSWP</span><span class="t">Certified SOLIDWORKS Professional</span><span class="s">Dassault Systèmes · 2025</span><span class="v">VERIFY ↗</span></a>
         <a class="card cr" href="https://www.iscea.org/verify-certification"><span class="crk">CSCA™</span><span class="t">Certified Supply Chain Analyst</span><span class="s">ISCEA · 2025</span><span class="v">VERIFY ↗</span></a>
-        <a class="card cr" href="#"><span class="crk">4× CSWA</span><span class="t">SOLIDWORKS Associate</span><span class="s">Mechanical Design · Simulation · Additive Mfg · Sustainability</span><span class="v">ALL FOUR, WITH VERIFY LINKS →</span></a>
+        <a class="card cr" href="#"><span class="crk">4× CSWA</span><span class="t">SOLIDWORKS Associate</span><span class="s">Mechanical Design · Simulation · Additive Mfg · Sustainability</span><span class="v">VERIFY ALL FOUR →</span></a>
         <a class="card cr" href="#"><span class="crk">3× CHAMPION</span><span class="t">National CAD competitions</span><span class="s">Technomize 1.0 · CAD Rush 1.0 · MECHCELLENCE 1.0</span><span class="v">ALL AWARDS →</span></a>
         <a class="card cr" href="#"><span class="crk">DSW · KUET</span><span class="t">Award of Excellence</span><span class="s">and a Certificate of Contribution for extracurricular work · 2025</span><span class="v">CAMPUS ROLES →</span></a>
       </div>

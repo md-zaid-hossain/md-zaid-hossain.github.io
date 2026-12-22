@@ -43,7 +43,7 @@ def _css(s):
 
 # selectors kept at their tuned sizes: the footer line (must stay on one row), the education Gantt
 # (fixed row heights), the small stat captions under the term-project numbers and the index sub-items
-KEEP = (".ftr", "footer", ".qg", ".etm span", ".ixs")
+KEEP = (".ftr", "footer", ".qg", ".etm span", ".ixs", ".ect2")
 
 # small fixes after scaling (narrow phones)
 EXTRA = """
@@ -69,7 +69,8 @@ def apply(html):
         return f"\x00SVG{len(svgs) - 1}\x00"
     h = re.sub(r"<svg\b.*?</svg>", keep, html, flags=re.S)
     h = re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _rules(m.group(2)) + m.group(3), h, flags=re.S)
-    h = h.replace("</style>", EXTRA + "</style>", 1)
+    import phone_fit as PF          # phone sizes (approved 24 Nov 2026), in px after the scale
+    h = h.replace("</style>", EXTRA + PF.CSS + "</style>", 1)
     h = re.sub(r'(style=")([^"]*)(")', lambda m: m.group(1) + _css(m.group(2)) + m.group(3), h)
     h = re.sub(r"\x00SVG(\d+)\x00", lambda m: svgs[int(m.group(1))], h)
     import site_extras as SX        # mark the current page in the phone menu too

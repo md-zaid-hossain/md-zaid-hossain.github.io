@@ -149,6 +149,7 @@ published:
   venue: 8th IEOM Bangladesh International Conference · Dhaka · 20 to 21 Dec 2025 · IEOM Society
   authors: Md. Tanjid Hossen Irfan, Md. Ismail Hossain, Md. Zaid Hossain, Nasif Morshed, Md. Saiful Islam Seam
   doi: 10.46254/BA08.20250288
+  open: RESULT
   metric: null
   pdf: https://ieomsociety.org/proceedings/bangladesh2025/288.pdf
   q: What changes on the sewing floor of a large Bangladeshi RMG factory when the lines run on standard operating procedures alone, without a
@@ -177,7 +178,8 @@ in_progress:
 - tag: MANUSCRIPT IN PREPARATION · TESTS DONE
   title: Effect of infill pattern, infill density, nozzle diameter and raster angle on the bending, surface roughness and hardness of FDM-printed
     PLA
-  who: Md. Zaid Hossain, Tonoy Chowdhury · Tonoy is a lecturer at MIST
+  who: Md. Zaid Hossain, Tonoy Chowdhury
+  who_note: Lecturer at MIST
   text: 108 runs of ASTM D790 bars in white PLA, printed with three infill patterns, three infill densities, four nozzle sizes and three raster
     angles, then tested by three-point bending on a Shimadzu UTM, surface roughness (Ra) and Shore D hardness.
   nums:
@@ -202,7 +204,7 @@ in_progress:
 - tag: MANUSCRIPT IN PREPARATION
   title: 'Explainable machine learning for cardiovascular disease prediction: a systematic multi-paradigm benchmark with cross-method feature
     importance analysis'
-  who: Md. Shahriar Islam Ratul, Md. Zaid Hossain
+  who: Shahriar Hasan Ratul, Md. Zaid Hossain
   text: Fifteen models from five families (classical ML, gradient boosting, stacking, tabular deep learning, self-supervised) trained on one cleaned
     cohort of 68,534 records, compared with bootstrap confidence intervals and DeLong tests, and explained with five feature-importance methods.
   nums:

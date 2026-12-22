@@ -6,6 +6,7 @@ the paper is still being written. Facts from his files
 photo per topic, one best clip per test (two for printing)."""
 import project_pages as PP
 
+import people as PL
 NM = lambda n: f'<span class="nowrap" style="white-space:nowrap">{n}</span>'
 B = "/_blob/"
 
@@ -13,7 +14,7 @@ STUDY = dict(
     key="fdm-pla", no=0, slug="fdm-pla-study",
     crumb="FDM PRINT SETTINGS STUDY", tags=["WITH TONOY CHOWDHURY, MIST", "FDM · PLA · ASTM D790"],
     title="FDM print settings and the bending, roughness and hardness of PLA",
-    lead=(f"With my classmate {NM('Tonoy Chowdhury')}, now a lecturer at MIST, I printed PLA bending bars while changing four "
+    lead=(f"With my classmate {NM(PL.a('Tonoy Chowdhury'))}, now a lecturer at MIST, I printed PLA bending bars while changing four "
           "settings: infill pattern, infill density, nozzle diameter and raster angle. The bars then went through a three-point "
           "bending test, a surface roughness reading and a Shore D hardness check. The analysis and the paper are still in "
           "progress, so this page shows how the work was done, not the results."),
@@ -22,7 +23,7 @@ STUDY = dict(
     render=B + "2d65eab0d3030230f4f08a28d42eb0be", render_label="PRINTING",
     render_alt="Three PLA bending bars printed on the bed, the print head above them",
     spec=[("TYPE", "Research <em>· in progress</em>"),
-          ("TEAM", f"{NM('Md. Zaid Hossain')} · {NM('Tonoy Chowdhury')} <em>· Lecturer, MIST</em>"),
+          ("TEAM", f"{NM(PL.a('Md. Zaid Hossain'))} · {NM('Tonoy Chowdhury')} <em>· Lecturer at {PL.a('MIST', url=PL.MIST_TONOY)}</em>"),
           ("MATERIAL", "White PLA, 1.75 mm <em>· FDM printed</em>"),
           ("SPECIMEN", "ASTM D790 bar <em>· 127 × 12.7 × 3.2 mm</em>"),
           ("TESTS", "Three-point bending · surface roughness · Shore D hardness"),
@@ -97,7 +98,7 @@ STUDY = dict(
 
 def page(theme, title):
     html = PP.page(STUDY, theme, title)
-    html = html.replace("</style>", ".evhero .h3c{background:rgba(12,15,20,.72);color:#fff;padding:4px 8px;border-radius:5px}</style>", 1)
+    html = html.replace("</style>", ".evhero .h3c{background:rgba(12,15,20,.72);color:#fff;padding:4px 8px;border-radius:5px}" + PL.CSS + "</style>", 1)
     # research study, not a project: research crumb, no part number, Research marked in the menu, a single way back
     html = html.replace('<a href="#">HOME</a> / <a href="#">PROJECTS</a> /', '<a href="#">HOME</a> / <a href="#">RESEARCH</a> /', 1)
     html = html.replace('<span>PART NO. <b>MZH-P-000</b></span>', '<span>STUDY · <b>IN PROGRESS</b></span>', 1)

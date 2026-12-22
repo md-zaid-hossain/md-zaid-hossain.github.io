@@ -1,29 +1,37 @@
 # Education page: B.Sc. course map, teachers, M.Sc. courses, school subjects
-terms:
+terms:  # credits = earned credits of the term, from the Details of Academic Record sheets (sum 161.75)
 - key: 1-1
   label: YEAR 1 · TERM 1
   period: FEB 2020 → MAR 2022 *
+  credits: '20'
 - key: 1-2
   label: YEAR 1 · TERM 2
   period: FEB 2020 → MAR 2022 *
+  credits: '21.25'
 - key: 2-1
   label: YEAR 2 · TERM 1
   period: MAR → AUG 2022
+  credits: '20.75'
 - key: 2-2
   label: YEAR 2 · TERM 2
   period: SEP 2022 → JAN 2023
+  credits: '19.75'
 - key: 3-1
   label: YEAR 3 · TERM 1
   period: FEB → AUG 2023
+  credits: '19.5'
 - key: 3-2
   label: YEAR 3 · TERM 2
   period: AUG 2023 → JAN 2024
+  credits: '19.75'
 - key: 4-1
   label: YEAR 4 · TERM 1
   period: JAN → OCT 2024
+  credits: '19'
 - key: 4-2
   label: YEAR 4 · TERM 2
   period: OCT 2024 → AUG 2025
+  credits: '21.75'
 areas:
 - key: mfg
   label: Manufacturing &amp; materials

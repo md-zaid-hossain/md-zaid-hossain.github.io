@@ -119,7 +119,8 @@ CSS = """
 .rq th{font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2)}
 .rq td{padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--text);vertical-align:top}
 .rq td:first-child{font-weight:600;color:var(--strong);width:24%}
-.rq td.t{font:500 13px 'IBM Plex Mono',monospace;color:var(--body);width:20%}
+.rq td{font-weight:400}.rq td:first-child{font-weight:600}
+.rq td.t{font:400 13px 'IBM Plex Mono',monospace;color:var(--body);width:20%}
 .feat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fgp{padding:20px;display:flex;flex-direction:column;gap:12px}
 .fgp .n{font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted)}

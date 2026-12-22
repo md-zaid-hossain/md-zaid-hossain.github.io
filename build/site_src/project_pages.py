@@ -525,7 +525,7 @@ CSS = """
 .ppst>div{padding:14px 14px 16px;border-left:1px solid var(--line);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .ppst>div:nth-child(6n+1){border-left:0}.ppst>div:nth-child(-n+6){border-top:0}
 .ppst b{font:600 18px 'IBM Plex Mono',monospace;color:var(--acc-t)}
-.ppst span{font-size:14px;line-height:1.4;color:var(--strong)}
+.ppst span{font-size:14px;font-weight:400;line-height:1.4;color:var(--body)}
 .ppsn{margin:12px 0 0;font-size:14.5px;color:var(--body)}
 @media (max-width:960px){.ppclip,.ppclip.wide{grid-template-columns:1fr}.ppst{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ppst>div{border-left:1px solid var(--line);border-top:1px solid var(--line)}.ppst>div:nth-child(3n+1){border-left:0}.ppst>div:nth-child(-n+3){border-top:0}}

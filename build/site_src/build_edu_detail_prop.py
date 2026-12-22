@@ -158,7 +158,7 @@ details.ec-c summary span.esl,.enx .sm span.esl{display:block;margin-top:3px;fon
 .ecl>b{font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted);margin-right:2px}
 .ecl>span{font:600 10px 'IBM Plex Mono',monospace;color:var(--muted)}
 .ecl>span+span:before{content:"·";margin:0 6px 0 1px}
-.ecm .efn{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ecm .efn{margin-top:12px;font-size:10.5px;font-style:italic;color:var(--muted);line-height:1.5}
 
 /* research cards */
 .ers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -344,6 +344,8 @@ details.ec-c summary>span,.enx .sm>span{transition:transform .25s ease}
 @media (prefers-reduced-motion:reduce){.etb,.eths,.epj,.ebx,.etb:before,.eths:before,.epj:before,.ebx:before,details.ec-c summary>span,.enx .sm>span,.eths .evd video,.epj img{transition:none}
   .etb:hover,.eths:hover,.epj:hover,.ebx:hover,details.ec-c summary:hover>span,.enx .sm:hover>span,.eths:hover .evd video,.epj:hover img{transform:none}}
 """
+import people as PL
+CSS += PL.CSS + "\n"
 
 
 def vernier(val, lo, hi, step, pending=False):
@@ -389,7 +391,43 @@ COLLAPSE_CSS = """
 """
 
 
+TERM_PICK = True  # approved 24 Nov: term buttons 1-1 to 4-2 instead of the area filter; one term shown, 4-2 first
+
+TERM_CSS = """
+.ect2{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.ect2 label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;border:1px solid var(--line);border-radius:7px;background:var(--surface);cursor:pointer;transition:color .25s ease,border-color .25s ease,background .25s ease}
+.ect2 label b{font:600 14px 'IBM Plex Mono',monospace;color:var(--strong);letter-spacing:.04em}
+.ect2 label small{font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--muted)}
+.ect2 label:hover{border-color:var(--muted)}
+.ecm2 .ecg{grid-template-columns:minmax(0,1fr)}
+.ecm2 .ecg>.etb{display:none}
+@media (max-width:760px){.ect2{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.ect2 label{height:42px}}
+"""
+
+
+def term_picker():
+    """One term at a time: a button per term (Year-Term) with its earned credits, the newest term (4-2) open first."""
+    keys = [k for k, _, _ in D.TERMS]
+    newest = keys[-1]
+    inputs = "".join(f'<input type="radio" name="cmt" id="ct-{k}"{" checked" if k == newest else ""}>' for k in keys)
+    chips = "".join(f'<label for="ct-{k}" class="lt-{k}" title="{tl}"><b>{k}</b><small>{D.TERM_CREDITS[k]} CREDITS</small></label>'
+                    for k, tl, _ in D.TERMS)
+    blocks = ""
+    for tk, tl, per in reversed(D.TERMS):
+        items = [c for c in D.COURSES if c[0] == tk]
+        codes = {c[1]: c for c in items}
+        blocks += split_term(tl, per, items, codes).replace('<div class="etb">', f'<div class="etb t-{tk}">', 1)
+    css = "".join(f".ecm2 #ct-{k}:checked~.ecg .t-{k}{{display:flex}}"
+                  f".ecm2 #ct-{k}:checked~.ect2 .lt-{k}{{border-color:var(--acc-t);background:var(--acc-soft)}}"
+                  f".ecm2 #ct-{k}:checked~.ect2 .lt-{k} b{{color:var(--acc-t)}}" for k in keys)
+    return (f'<style>{TERM_CSS}{css}</style><div class="ecm ecm2">{inputs}<div class="ect2">{chips}</div><div class="ecg">{blocks}</div>'
+            '<p class="efn">* Because of COVID-19, both Year 1 terms ran together from Feb 2020 to Mar 2022. '
+            'Topics come from the KUET IPE syllabus. Each term\'s button shows its class routine and teachers; teacher names open their KUET profile (LinkedIn for former faculty).</p></div>')
+
+
 def course_map(split=False):
+    if TERM_PICK and split:
+        return term_picker()
     counts = {k: 0 for k, _ in D.AREAS}
     for c in D.COURSES:
         counts[c[3]] += 1
@@ -500,18 +538,28 @@ def area_css():
     return "\n".join(out)
 
 
+THESIS_PHOTO = "/_blob/c38ad3bfbd10b69454dc235e64ca25af"   # approved 24 Nov: a photo instead of the thesis video (the video stays on the Research page)
+
+
 def thesis():
     p = RL.PUBS[0]
     year, kind, tier, first, title, venue, pub, auth, doi, jif, cs = p
     figs = (cert("fig01", "FIG. 1 · STUDY FRAMEWORK") + cert("fig02", "FIG. 2 · DATA PREPARATION AND WORKER RECORDS") + cert("fig06", "FIG. 6 · WHERE OPERATORS REPORT PAIN")
             + cert("fig10", "FIG. 10 · EIGHT CLASSIFIERS COMPARED"))
+    if THESIS_PHOTO:
+        alt = "Md. Zaid Hossain with his thesis book in front of the published paper"
+        _LB.append(f'<input type="checkbox" class="elbc" id="lb-thesisphoto"><label class="elb" for="lb-thesisphoto"><img src="{THESIS_PHOTO}" alt="{alt}"><span>CLOSE ×</span></label>')
+        media = (f'<div class="evd"><label for="lb-thesisphoto" style="display:block;cursor:zoom-in"><img src="{THESIS_PHOTO}" alt="{alt}" '
+                 f'style="display:block;width:100%;height:auto"></label><span>THE THESIS BOOK AND THE PUBLISHED PAPER</span></div>')
+    else:
+        media = f'''      <div class="evd">{VP.panel("thesis", f'<video src="{B["video"]}" poster="{B["poster"]}" autoplay muted loop playsinline preload="metadata" aria-label="Two-camera recording of a sewing-machine operator with joint-angle markers; face blurred"></video>', B["video"], B["poster"], "Two-camera recording of a sewing-machine operator with joint-angle markers from Kinovea; face blurred", "B.SC. THESIS VIDEO")}
+        <span>BILATERAL VIDEO · KINOVEA JOINT ANGLES · FACE BLURRED</span></div>'''
     return f"""<div class="eths">
-      <div class="evd">{VP.panel("thesis", f'<video src="{B["video"]}" poster="{B["poster"]}" autoplay muted loop playsinline preload="metadata" aria-label="Two-camera recording of a sewing-machine operator with joint-angle markers; face blurred"></video>', B["video"], B["poster"], "Two-camera recording of a sewing-machine operator with joint-angle markers from Kinovea; face blurred", "B.SC. THESIS VIDEO")}
-        <span>BILATERAL VIDEO · KINOVEA JOINT ANGLES · FACE BLURRED</span></div>
+      {media}
       <div class="tx"><div class="tg">B.SC. THESIS · IPE 4000 → PUBLISHED · <em>{tier}</em> · 1ST AUTHOR</div>
         <h3>{title}</h3>
         <div class="evn">{venue} · {pub}</div>
-        <div class="eau">{auth.replace("Md. Zaid Hossain", "<b>Md. Zaid Hossain</b>")}</div>
+        <div class="eau">{PL.names(auth, wrap=lambda x: f'<span style="white-space:nowrap">{x}</span>')}</div>
         <p>Sewing-machine operators were filmed from both sides, their joint angles measured frame by frame in Kinovea and turned into RULA posture scores and combined them with a body-pain questionnaire. Eight machine-learning models were then tested with a leakage-controlled, nested cross-validation to classify each worker's musculoskeletal risk.</p>
         <div class="etm3"><div><b>60</b><span>operators</span></div><div><b>8</b><span>classifiers tested</span></div><div><b>0.94</b><span>best balanced accuracy</span></div></div>
         <div class="eft"><span>IF <b>{jif}</b> · CITESCORE <b>{cs}</b></span><a href="https://doi.org/{doi}" target="_blank" rel="noopener">DOI ↗</a></div>
@@ -528,8 +576,8 @@ def term_project():
         <h3>Weight-based sorting machine</h3>
         <p>A low-cost prototype that weighs each item on a load cell, moves it on a small conveyor and pushes it into the right bin with servo arms, so small parts are sorted without manual checking.</p>
         <div class="etm"><div><b>3</b><span>weight classes</span></div><div><b>≤ 2 s</b><span>to sort one item</span></div><div><b>35 to 40</b><span>items per minute</span></div></div>
-        {rec([("TEAM", "Md. Zaid Hossain, Md. Shahriar Islam"),
-              ("SUPERVISOR", "Md. Golam Kibria <em>· Associate Professor, IEM, KUET</em>"),
+        {rec([("TEAM", PL.names("Md. Zaid Hossain, Md. Shahriar Islam", me="")),
+              ("SUPERVISOR", PL.a("Md. Golam Kibria") + " <em>· Associate Professor, IEM, KUET</em>"),
               ("PARTS", "Arduino Uno, load cell with HX711, gear-motor conveyor, SQ90 servo arms, OLED display"),
               ("TESTS", "2 to 8 g in 0.57 s · 8 to 14 g in 1.27 s · 14 to 20 g in 1.86 s <em>(average of 3 runs)</em>"),
               ("CAD", "Adapted from a senior's base model and edited by me <em>· May 2024</em>"), ("REPORT", "46 pages, written in LaTeX <em>· 2 Jun 2024</em>")])}
@@ -596,7 +644,7 @@ def page_body():
     msc_card = (f'<div class="etb emsc"><div class="eth rth2"><div><b>{R.MSC_LABEL}</b><span>{R.MSC_PER}</span></div>{R.msc_button()}</div>'
                 f'<div class="elst">{msc_rows}</div></div>')
     msc = f"""
-      {head("01", "MASTER'S", "M.Sc. Eng. in Industrial Engineering &amp; Management", "msc")}
+      {head("01", "MASTER'S", "M.Sc. Eng. in Industrial Engineering &amp; Management (IEM)", "msc")}
       {sub("--m1", "1.1", "RECORD", rec([
           ("UNIVERSITY", "Khulna University of Engineering &amp; Technology (KUET)"),
           ("DEPARTMENT", "Industrial Engineering and Management (IEM)"),
@@ -619,7 +667,7 @@ def page_body():
     certs = (f'<div class="ecs3">{cert("prov", "PROVISIONAL CERTIFICATE")}{cert("eng", "ENGLISH PROFICIENCY")}'
              f'{cert("grade", "GRADE CONVERSION")}</div>')
     bsc = f"""
-      {head("02", "BACHELOR'S", "B.Sc. Eng. in Industrial &amp; Production Engineering", "bsc")}
+      {head("02", "BACHELOR'S", "B.Sc. Eng. in Industrial &amp; Production Engineering (IPE)", "bsc")}
       {sub("--b1", "2.1", "RECORD &amp; CERTIFICATES", f'{bsc_rec2}{certs}<p class="enote">Personal numbers (roll, registration, serial) and parents&#39; names are hidden on every certificate shown here.</p>')}
       {sub("--b2", "2.2", "COURSE MAP · 8 TERMS · 70 COURSES", course_map(split=True))}
       {sub("--b3", "2.3", "THESIS", thesis())}
