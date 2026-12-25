@@ -1582,8 +1582,8 @@ body{margin:0;background:var(--bg)}
 .hcy #hf-2:checked~.pgs .pg2 i{transform:scaleX(1)}
 .hcy #hf-2:checked~.pgs .pg2 span{color:var(--acc-t)}
 .hcy #hf-2:checked~.pgs .pgauto{opacity:1}
-@keyframes hHand{from{transform:rotate(197.5deg)}to{transform:rotate(557.5deg)}}
-@keyframes mHand{from{transform:rotate(60.0deg)}to{transform:rotate(420.0deg)}}
+@keyframes hHand{from{transform:rotate(228.0deg)}to{transform:rotate(588.0deg)}}
+@keyframes mHand{from{transform:rotate(72.0deg)}to{transform:rotate(432.0deg)}}
 @keyframes sHand{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.dial g{animation:none!important}}
 .zh main .h1{font-size:clamp(30px,calc(24.06px + 1.524vw),46px)!important}

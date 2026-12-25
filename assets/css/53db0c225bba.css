@@ -2106,6 +2106,16 @@ body{margin:0;background:var(--bg)}
 .zh .pq .flk{display:flex;align-items:center;padding:0 10px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--muted);
   background:var(--surface2);box-shadow:1px 0 0 var(--line2)}
 @media (max-width:760px){.zh .sym{width:11px;height:11px;margin-right:6px}}
+.zh .pq [data-g].zoff{display:none!important}
+.zh .pq .srch{cursor:text}
+.zh .pq .srch:focus-within{border-color:var(--acc)}
+.zh .pq .srch input{flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;color:var(--fg);font:inherit;outline:0}
+.zh .pq .srch input::placeholder{color:var(--muted);opacity:1}
+.zh .pq .srch input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;cursor:pointer}
+.zh .pq .fb em{margin-left:6px}
+.zh .pq .pnone{grid-column:1/-1;margin:8px 0 0;padding:28px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+  text-align:center;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}
+.zh .pq .pnone button{margin-left:10px;padding:0 0 2px;border:0;border-bottom:1px solid var(--acc);background:none;color:var(--acc-t);font:inherit;letter-spacing:inherit;cursor:pointer}
 /* home figure: the two figures not on show are not drawn at all (site.js section 8) */
 .hcy .sl.zhid{content-visibility:hidden}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
