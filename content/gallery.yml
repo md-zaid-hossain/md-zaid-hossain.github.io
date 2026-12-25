@@ -1,171 +1,12 @@
 # Gallery: chapters, albums and photos. focus = which part of a photo the crop keeps.
 # other_images: pictures used elsewhere on the page, keep them.
 chapters:
-- chapter: pro
-  label: PROFESSIONAL
-  subtitle: Sessions and seminars
+- chapter: lab
+  label: LAB AND FABRICATION
+  subtitle: In the lab and at the machines
   albums:
-  - key: d2
-    code: GAL-D1
-    title: Special session on BRACU FabLab
-    place: BRAC University Research Conference 2026 · Central Auditorium, Dhaka
-    date: 14 NOV 2026
-    story: The BRAC University Silver Jubilee Research Conference 2026 held a special session on BRACU FabLab, with the Project Director of the
-      HEAT Project, UGC, as chief guest. FabLab teams from the universities funded under HEAT talked about building a FabLab network across universities.
-      I attended with the BUET FabLab team, at the invitation of BRACU FabLab.
-    credit: 'Photos: BRACU FabLab'
-    photos:
-    - image: media/gallery/d2-1.webp
-      caption: Guests, speakers and panelists on stage
-      focus: 50% 45%
-      id: d2-1
-    - image: media/gallery/d2-2.webp
-      caption: 'BRACU FabLab: progress report'
-      focus: 50% 45%
-      id: d2-2
-    - image: media/gallery/d2-3.webp
-      caption: The BRACU FabLab booth
-      focus: 50% 45%
-      id: d2-3
-    - image: media/gallery/d2-4.webp
-      caption: 'Panel: building a FabLab network across universities'
-      focus: 50% 45%
-      id: d2-4
-    - image: media/gallery/d2-5.webp
-      caption: A token of appreciation
-      focus: 50% 45%
-      id: d2-5
-    - image: media/gallery/d2-6.webp
-      caption: 'Panel: FabLab collaboration'
-      focus: 50% 45%
-      id: d2-6
-    - image: media/gallery/d2-7.webp
-      caption: Attending the session with the BUET FabLab team
-      focus: 50% 45%
-      id: d2-7
-    - image: media/gallery/d2-8.webp
-      caption: Session discussion with the FabLab teams
-      focus: 50% 45%
-      id: d2-8
-    - image: media/gallery/d2-9.webp
-      caption: Networking after the session
-      focus: 50% 45%
-      id: d2-9
-    - image: media/gallery/d2-10.webp
-      caption: Guests at the BRACU FabLab booth
-      focus: 50% 45%
-      id: d2-10
-  - key: d1
-    code: GAL-D2
-    title: CAD and CAM for 4IR seminar
-    place: IAT, BUET
-    date: SEP 2026
-    story: '"CAD and CAM for 4IR: 3D Modelling and Smart Manufacturing", a seminar organised by IAT, BUET, where I now work as FabLab Program
-      Engineer. I attended the sessions.'
-    photos:
-    - image: media/gallery/d1-1.webp
-      caption: A talk at the seminar
-      focus: 50% 50%
-      id: d1-1
-    - image: media/gallery/d1-2.webp
-      caption: Speakers and guests
-      focus: 50% 50%
-      id: d1-2
-    - image: media/gallery/d1-3.webp
-      caption: Session in progress
-      focus: 50% 50%
-      id: d1-3
-    - image: media/gallery/d1-4.webp
-      caption: The audience
-      focus: 50% 50%
-      id: d1-4
-    - image: media/gallery/d1-5.webp
-      caption: The venue before the start
-      focus: 50% 50%
-      id: d1-5
-- chapter: making
-  label: MAKING
-  subtitle: Hands on the machines
-  albums:
-  - key: a1
-    code: GAL-A1
-    title: Bringing the CR-10 Smart back to life
-    place: FabLab KUET
-    date: MAY 2025
-    story: The lab's Creality CR-10 Smart had been down for a long time with a damaged thermistor and extruder. A compatible extruder set came
-      from China through KUET alumnus Nahid Al Mahmud. I replaced the parts, rewired the connectors, aligned the hotend with the Bowden tube and
-      tested it until it printed smoothly again.
-    photos:
-    - image: media/gallery/a1-1.webp
-      caption: The new extruder set, fan and wiring, unpacked
-      focus: 50% 35%
-      id: a1-1
-    - image: media/gallery/a1-2.webp
-      caption: The old wiring inside the printer, traced connector by connector
-      focus: 50% 35%
-      id: a1-2
-    - image: media/gallery/a1-3.webp
-      caption: Fitting the new extruder on the carriage
-      focus: 50% 35%
-      id: a1-3
-    - image: media/gallery/a1-4.webp
-      caption: Lining up the hotend with the Bowden tube
-      focus: 50% 35%
-      id: a1-4
-    - image: media/gallery/a1-5.webp
-      caption: Final checks before the first test print
-      focus: 50% 35%
-      id: a1-5
-  - key: a2
-    code: GAL-A2
-    title: From CAD to a printed part
-    place: FabLab KUET
-    date: 2024 TO 2025
-    story: 'Small parts I designed in SOLIDWORKS, sliced, printed on the lab''s Creality CR-10 Smart and Ultimaker 3 Extended, then finished by
-      hand: a quick acting knob, a vice for accurate alignment, a hand spinning top and a 3-2-1 pin locator.'
-    photos:
-    - image: media/gallery/a2-1.webp
-      caption: Quick acting knob, the finished part on its drawing
-      focus: 50% 50%
-      id: a2-1
-    - image: media/gallery/a2-2.webp
-      caption: The knob printing on the CR-10 Smart
-      focus: 50% 50%
-      id: a2-2
-    - image: media/gallery/a2-3.webp
-      caption: Breaking away the support material
-      focus: 50% 50%
-      id: a2-3
-    - image: media/gallery/a2-4.webp
-      caption: Knob and screw after post-processing
-      focus: 50% 50%
-      id: a2-4
-    - image: media/gallery/a2-5.webp
-      caption: Vice for accurate alignment, assembled
-      focus: 50% 50%
-      id: a2-5
-    - image: media/gallery/a2-6.webp
-      caption: 'The vice from above: screw, sliding jaw and handle'
-      focus: 50% 50%
-      id: a2-6
-    - image: media/gallery/a2-7.webp
-      caption: Hand spinning top, printed on the Ultimaker
-      focus: 50% 50%
-      id: a2-7
-    - image: media/gallery/a2-8.webp
-      caption: The top on the build plate, before the supports came off
-      focus: 50% 50%
-      id: a2-8
-    - image: media/gallery/a2-9.webp
-      caption: First layers going down
-      focus: 50% 50%
-      id: a2-9
-    - image: media/gallery/a2-10.webp
-      caption: 3-2-1 pin locator for the Tool Engineering sessional
-      focus: 50% 50%
-      id: a2-10
   - key: a5
-    code: GAL-A3
+    code: GAL-L1
     title: First part on the HAAS VF-2
     place: Dept. of IEM, KUET
     date: SEP 2025
@@ -209,28 +50,88 @@ chapters:
     - image: media/exp/exp-cnc-12-with-part.webp
       caption: 'Result: With the part at the machine'
       focus: 50% 50%
-  - key: a3
-    code: GAL-A4
-    title: Certificate day at FabLab KUET
+    sort: '2025-09-23'
+  - key: a1
+    code: GAL-L2
+    title: Bringing the CR-10 Smart back to life
     place: FabLab KUET
-    date: SEP 2025
-    story: FabLab KUET's farewell and certificate ceremony for its student operators. I received the Certificate of Achievement for my year as
-      a student operator (Mar 2024 to Mar 2025), and stayed on as a volunteer until Sep 2025.
+    date: MAY 2025
+    story: The lab's Creality CR-10 Smart had been down for a long time with a damaged thermistor and extruder. A compatible extruder set came
+      from China through KUET alumnus Nahid Al Mahmud. I replaced the parts, rewired the connectors, aligned the hotend with the Bowden tube and
+      tested it until it printed smoothly again.
     photos:
-    - image: media/gallery/a3-1.webp
-      caption: Receiving the student operator certificate
-      focus: 50% 40%
-      id: a3-1
-    - image: media/gallery/a3-2.webp
-      caption: Certificate holders with the FabLab team
-      focus: 50% 40%
-      id: a3-2
-    - image: media/gallery/a3-3.webp
-      caption: Student operators of FabLab KUET
-      focus: 50% 40%
-      id: a3-3
+    - image: media/gallery/a1-1.webp
+      caption: The new extruder set, fan and wiring, unpacked
+      focus: 50% 35%
+      id: a1-1
+    - image: media/gallery/a1-2.webp
+      caption: The old wiring inside the printer, traced connector by connector
+      focus: 50% 35%
+      id: a1-2
+    - image: media/gallery/a1-3.webp
+      caption: Fitting the new extruder on the carriage
+      focus: 50% 35%
+      id: a1-3
+    - image: media/gallery/a1-4.webp
+      caption: Lining up the hotend with the Bowden tube
+      focus: 50% 35%
+      id: a1-4
+    - image: media/gallery/a1-5.webp
+      caption: Final checks before the first test print
+      focus: 50% 35%
+      id: a1-5
+    sort: '2025-05-15'
+  - key: a2
+    code: GAL-L3
+    title: From CAD to a printed part
+    place: FabLab KUET
+    date: 2024 TO 2025
+    story: 'Small parts I designed in SOLIDWORKS, sliced, printed on the lab''s Creality CR-10 Smart and Ultimaker 3 Extended, then finished by
+      hand: a quick acting knob, a vice for accurate alignment, a hand spinning top and a 3-2-1 pin locator.'
+    photos:
+    - image: media/gallery/a2-10.webp
+      caption: 3-2-1 pin locator for the Tool Engineering sessional
+      focus: 50% 50%
+      id: a2-10
+    - image: media/gallery/a2-1.webp
+      caption: Quick acting knob, the finished part on its drawing
+      focus: 50% 50%
+      id: a2-1
+    - image: media/gallery/a2-2.webp
+      caption: The knob printing on the CR-10 Smart
+      focus: 50% 50%
+      id: a2-2
+    - image: media/gallery/a2-3.webp
+      caption: Breaking away the support material
+      focus: 50% 50%
+      id: a2-3
+    - image: media/gallery/a2-4.webp
+      caption: Knob and screw after post-processing
+      focus: 50% 50%
+      id: a2-4
+    - image: media/gallery/a2-5.webp
+      caption: Vice for accurate alignment, assembled
+      focus: 50% 50%
+      id: a2-5
+    - image: media/gallery/a2-6.webp
+      caption: 'The vice from above: screw, sliding jaw and handle'
+      focus: 50% 50%
+      id: a2-6
+    - image: media/gallery/a2-7.webp
+      caption: Hand spinning top, printed on the Ultimaker
+      focus: 50% 50%
+      id: a2-7
+    - image: media/gallery/a2-8.webp
+      caption: The top on the build plate, before the supports came off
+      focus: 50% 50%
+      id: a2-8
+    - image: media/gallery/a2-9.webp
+      caption: First layers going down
+      focus: 50% 50%
+      id: a2-9
+    sort: '2025-01-01'
   - key: a4
-    code: GAL-A5
+    code: GAL-L4
     title: Setting up the CAD/CAM and Robotics Lab
     place: Dept. of IEM, KUET
     date: NOV 2024
@@ -249,12 +150,217 @@ chapters:
       caption: Testing beside the lab's robot work cell
       focus: 50% 40%
       id: a4-3
-- chapter: comp
-  label: COMPETITIONS
-  subtitle: Contest days
+    sort: '2024-11-19'
+- chapter: thesis
+  label: THESIS AND PROJECTS
+  subtitle: Thesis and course projects
   albums:
+  - key: t1
+    code: GAL-T1
+    title: My B.Sc. thesis
+    place: Dept. of IEM, KUET
+    date: FEB 2025
+    story: 'My B.Sc. thesis (IPE 4000), supervised by <a class="zgl" href="https://www.kuet.ac.bd/iem/kibria" target="_blank" rel="noopener">Md.
+      Golam Kibria</a>: machine learning for the risk of work-related musculoskeletal disorders among garment sewing-machine operators, later
+      published in Results in Engineering (2026).'
+    photos:
+    - image: media/gallery/c4-1.webp
+      caption: With my supervisor, Md. Golam Kibria
+      focus: 50% 30%
+      id: c4-1
+    - image: media/edu/edu-thesis-book-and-paper.webp
+      caption: The thesis book and the published paper
+      focus: 50% 50%
+    sort: '2025-02-08'
+  - key: c3
+    code: GAL-T2
+    title: Term project presentation
+    place: Dept. of IEM, KUET
+    date: JUN 2024
+    story: Presenting our weight-based sorting machine (IPE 4002), built with Md. Shahriar Islam under the supervision of Md. Golam Kibria.
+    photos:
+    - image: media/gallery/c3-1.webp
+      caption: Presenting the design and the test results
+      focus: 50% 45%
+      id: c3-1
+    - image: media/gallery/c3-2.webp
+      caption: With the working model after the presentation
+      focus: 50% 45%
+      id: c3-2
+    - image: media/gallery/c3-3.webp
+      caption: With my project partner
+      focus: 50% 45%
+      id: c3-3
+    sort: '2024-06-03'
+- chapter: achievements
+  label: ACHIEVEMENTS
+  subtitle: Contests, awards and degree days
+  albums:
+  - key: c2
+    code: GAL-A1
+    title: Farewell of 2K19
+    place: Dept. of IEM, KUET
+    date: AUG 2025
+    story: 'Farewell of 2K19 and reception of 2K23 and 2K24. Walked in as a dreamer, walked out as an engineer: the first graduate in my family
+      line.'
+    photos:
+    - image: media/gallery/c2-1.webp
+      caption: Receiving the farewell crest
+      focus: 50% 40%
+      id: c2-1
+    - image: media/gallery/c2-2.webp
+      caption: On stage at the farewell
+      focus: 50% 40%
+      id: c2-2
+    - image: media/gallery/c2-3.webp
+      caption: The 2K19 graduation crest
+      focus: 50% 40%
+      id: c2-3
+    - image: media/gallery/c2-4.webp
+      caption: A selfie in the seats before the program
+      focus: 50% 40%
+      id: c2-4
+    - image: media/gallery/c2-5.webp
+      caption: The 2K19 row, waiting for the program to begin
+      focus: 50% 40%
+      id: c2-5
+    - image: media/gallery/c2-6.webp
+      caption: The auditorium of the farewell
+      focus: 50% 40%
+      id: c2-6
+    - image: media/gallery/c2-7.webp
+      caption: Batch 2K19 with the juniors of 2K23 and 2K24 on stage
+      focus: 50% 40%
+      id: c2-7
+    - image: media/gallery/c2-8.webp
+      caption: Batch 2K19 with the graduation crests
+      focus: 50% 40%
+      id: c2-8
+    - image: media/gallery/c2-9.webp
+      caption: Friends of 2K19 with their crests
+      focus: 50% 40%
+      id: c2-9
+    - image: media/gallery/c2-10.webp
+      caption: Five friends, five crests
+      focus: 50% 40%
+      id: c2-10
+    - image: media/gallery/c2-11.webp
+      caption: Three batchmates with their crests
+      focus: 50% 40%
+      id: c2-11
+    - image: media/gallery/c2-12.webp
+      caption: With a batchmate after the program
+      focus: 50% 40%
+      id: c2-12
+    - image: media/gallery/c2-13.webp
+      caption: Two crests of Batch 2K19
+      focus: 50% 40%
+      id: c2-13
+    - image: media/gallery/c2-14.webp
+      caption: With a batchmate in front of the IEM Association banner
+      focus: 50% 40%
+      id: c2-14
+    - image: media/gallery/c2-15.webp
+      caption: Crests in hand after the program
+      focus: 50% 40%
+      id: c2-15
+    - image: media/gallery/c2-16.webp
+      caption: With a batchmate, crests in hand
+      focus: 50% 40%
+      id: c2-16
+    - image: media/gallery/c2-17.webp
+      caption: One more photo with a batchmate
+      focus: 50% 40%
+      id: c2-17
+    - image: media/gallery/c2-18.webp
+      caption: With a batchmate by the stage curtains
+      focus: 50% 40%
+      id: c2-18
+    - image: media/gallery/c2-19.webp
+      caption: With a batchmate in front of the stage
+      focus: 50% 40%
+      id: c2-19
+    - image: media/gallery/c2-20.webp
+      caption: With a friend in front of the stage
+      focus: 50% 40%
+      id: c2-20
+    - image: media/gallery/c2-21.webp
+      caption: Friends at the end of the night
+      focus: 50% 40%
+      id: c2-21
+    - image: media/gallery/c2-22.webp
+      caption: With a friend in the empty auditorium
+      focus: 50% 40%
+      id: c2-22
+    sort: '2025-08-18'
+    badge: GRADUATING CREST
+  - key: c1
+    code: GAL-A2
+    title: Award of Excellence from DSW
+    place: KUET
+    date: AUG 2025
+    story: The Directorate of Students' Welfare, KUET honoured 51 students of the 2K19 batch for their contribution to extracurricular activities.
+      I received the Award of Excellence and a Certificate of Contribution.
+    photos:
+    - image: media/gallery/c1-1.webp
+      caption: Receiving the award on stage
+      focus: 50% 50%
+      id: c1-1
+    - image: media/gallery/c1-2.webp
+      caption: A handshake with the guests
+      focus: 50% 50%
+      id: c1-2
+    - image: media/gallery/c1-3.webp
+      caption: The Award of Excellence crest
+      focus: 50% 50%
+      id: c1-3
+    - image: media/gallery/c1-4.webp
+      caption: The award-giving ceremony
+      focus: 50% 50%
+      id: c1-4
+    sort: '2025-08-12'
+    badge: AWARD
+  - key: a3
+    code: GAL-A3
+    title: Certificate day at FabLab KUET
+    place: FabLab KUET
+    date: SEP 2025
+    story: FabLab KUET's farewell and certificate ceremony for its student operators. I received the Certificate of Achievement for my year as
+      a student operator (Mar 2024 to Mar 2025), and stayed on as a volunteer until Sep 2025.
+    photos:
+    - image: media/gallery/a3-1.webp
+      caption: Receiving the student operator certificate
+      focus: 50% 40%
+      id: a3-1
+    - image: media/gallery/a3-2.webp
+      caption: Certificate holders with the FabLab team
+      focus: 50% 40%
+      id: a3-2
+    - image: media/gallery/a3-3.webp
+      caption: Student operators of FabLab KUET
+      focus: 50% 40%
+      id: a3-3
+    sort: '2025-09-24'
+    badge: CERTIFICATE
+  - key: b6
+    code: GAL-A4
+    title: MindSparks 24 at AUST
+    place: AUST, Dhaka
+    date: 14 DEC 2024
+    story: The grand inter-university tech-biz competition at AUST. Our team took part in the CAD segment. No prize this time, but a good day
+      of modelling and meeting other teams.
+    photos:
+    - image: media/gallery/b6-4.webp
+      caption: Our team in the AUSTIDC frame
+      focus: 50% 45%
+      id: b6-4
+    - image: media/gallery/b6-5.webp
+      caption: Our team at the MindSparks 24 wall
+      focus: 50% 40%
+      id: b6-5
+    sort: '2024-12-14'
   - key: b1
-    code: GAL-B1
+    code: GAL-A5
     title: 'Technomize 1.0: champions of the CAD contest'
     place: National Tech Fest · IEM Robotics and CAD Club, KUET
     date: 2 NOV 2024
@@ -281,8 +387,10 @@ chapters:
       caption: The team selfie after the result
       focus: 50% 40%
       id: b1-5
+    sort: '2024-11-02'
+    badge: CHAMPION
   - key: b2
-    code: GAL-B2
+    code: GAL-A6
     title: 'CAD Rush 1.0: champions'
     place: CADers, KUET
     date: 13 MAR 2024
@@ -296,36 +404,10 @@ chapters:
       caption: Champions with the crest
       focus: 50% 45%
       id: b2-2
-  - key: b3
-    code: GAL-B3
-    title: 'MECHCELLENCE 1.0: champions'
-    place: AUST Mechanical Society, Dhaka
-    date: FEB 2023
-    story: Team Dimensionless won the CAD competition at Ispahani presents MECHCELLENCE 1.0, organised by the Department of Mechanical Engineering,
-      AUST.
-    photos:
-    - image: media/gallery/b3-1.webp
-      caption: Champions at the 12-year celebration of AUST Mechanical
-      focus: 50% 35%
-      id: b3-1
-    - image: media/gallery/b3-2.webp
-      caption: With the champion's board, BDT 12,000
-      focus: 50% 35%
-      id: b3-2
-  - key: b4
-    code: GAL-B4
-    title: 'IGNITION 2023: 2nd runner-up'
-    place: Dept. of ME, KUET
-    date: OCT 2023
-    story: Our team took 2nd runner-up in the CAD segment of IGNITION 2023, the national mechanical festival of the Department of Mechanical Engineering,
-      KUET.
-    photos:
-    - image: media/gallery/b4-1.webp
-      caption: 2nd runner-up in the CAD segment
-      focus: 50% 40%
-      id: b4-1
+    sort: '2024-03-13'
+    badge: CHAMPION
   - key: b5
-    code: GAL-B5
+    code: GAL-A7
     title: 'KitCAD, AutoFest 2024: 2nd runner-up'
     place: ME Building, BUET · BUET Automobile Club
     date: 26 JAN 2024
@@ -345,46 +427,288 @@ chapters:
       caption: 2nd runner-up at KitCAD
       focus: 50% 40%
       id: b5-1
-  - key: b6
-    code: GAL-B6
-    title: MindSparks 24 at AUST
-    place: AUST, Dhaka
-    date: 14 DEC 2024
-    story: The grand inter-university tech-biz competition at AUST. Our team took part in the CAD segment. No prize this time, but a good day
-      of modelling and meeting other teams.
+    sort: '2024-01-26'
+    badge: 2ND RUNNER-UP
+  - key: b4
+    code: GAL-A8
+    title: 'IGNITION 2023: 2nd runner-up'
+    place: Dept. of ME, KUET
+    date: OCT 2023
+    story: Our team took 2nd runner-up in the CAD segment of IGNITION 2023, the national mechanical festival of the Department of Mechanical Engineering,
+      KUET.
     photos:
-    - image: media/gallery/b6-4.webp
-      caption: Our team in the AUSTIDC frame
-      focus: 50% 45%
-      id: b6-4
-    - image: media/gallery/b6-5.webp
-      caption: Our team at the MindSparks 24 wall
+    - image: media/gallery/b4-1.webp
+      caption: 2nd runner-up in the CAD segment
       focus: 50% 40%
-      id: b6-5
-- chapter: campus
-  label: CAMPUS
-  subtitle: KUET moments
+      id: b4-1
+    sort: '2023-10-15'
+    badge: 2ND RUNNER-UP
+  - key: b3
+    code: GAL-A9
+    title: 'MECHCELLENCE 1.0: champions'
+    place: AUST Mechanical Society, Dhaka
+    date: FEB 2023
+    story: Team Dimensionless won the CAD competition at Ispahani presents MECHCELLENCE 1.0, organised by the Department of Mechanical Engineering,
+      AUST.
+    photos:
+    - image: media/gallery/b3-1.webp
+      caption: Champions at the 12-year celebration of AUST Mechanical
+      focus: 50% 35%
+      id: b3-1
+    - image: media/gallery/b3-2.webp
+      caption: With the champion's board, BDT 12,000
+      focus: 50% 35%
+      id: b3-2
+    sort: '2023-02-15'
+    badge: CHAMPION
+- chapter: events
+  label: EVENTS
+  subtitle: Seminars, sessions and campus days
   albums:
+  - key: f1
+    code: GAL-E4
+    title: 'ICECE 2026: our poster and two city tours'
+    place: 14th ICECE 2026 · Department of EEE, BUET, Dhaka
+    date: DEC 2026
+    story: 'Borhan Ul Arif and I presented our paper on forecast-driven battery dispatch in poster session P2.3 of the 14th International Conference on Electrical and Computer Engineering, organized by the Department of EEE, BUET and technically co-sponsored by IEEE Bangladesh Section. On the last day the organizers took authors to Lalbagh Fort, then to the Central Shaheed Minar and the Bangladesh National Museum.'
+    photos:
+    - image: media/gallery/f1-1.webp
+      caption: 'With our poster: paper ID 169, poster session P2.3'
+      focus: 50% 40%
+      id: f1-1
+    - image: media/gallery/f1-2.webp
+      caption: 'With co-author Borhan Ul Arif at our poster'
+      focus: 50% 40%
+      id: f1-2
+    - image: media/gallery/f1-3.webp
+      caption: 'Receiving the certificate of participation'
+      focus: 50% 40%
+      id: f1-3
+    - image: media/gallery/f1-4.webp
+      caption: 'With Borhan Ul Arif in the conference hall'
+      focus: 50% 40%
+      id: f1-4
+    - image: media/gallery/f1-5.webp
+      caption: 'A technical session in the EEE department'
+      focus: 50% 40%
+      id: f1-5
+    - image: media/gallery/f1-6.webp
+      caption: 'The ECE Building, BUET'
+      focus: 50% 40%
+      id: f1-6
+    - image: media/gallery/f1-7.webp
+      caption: 'Lalbagh Fort, Old Dhaka: on the fort wall above the gardens'
+      focus: 50% 40%
+      id: f1-7
+    - image: media/gallery/f1-8.webp
+      caption: 'The Lalbagh Fort garden walk from the top of the wall'
+      focus: 50% 40%
+      id: f1-8
+    - image: media/gallery/f1-9.webp
+      caption: 'The fort gardens and the city beyond'
+      focus: 50% 40%
+      id: f1-9
+    - image: media/gallery/f1-10.webp
+      caption: 'Bangladesh National Museum: under the whale skeleton'
+      focus: 50% 40%
+      id: f1-10
+    - image: media/gallery/f1-11.webp
+      caption: 'In front of the elephant diorama'
+      focus: 50% 40%
+      id: f1-11
+    - image: media/gallery/f1-12.webp
+      caption: 'Beside a carved inscription stone'
+      focus: 50% 40%
+      id: f1-12
+    - image: media/gallery/f1-13.webp
+      caption: 'In front of a carved wooden facade'
+      focus: 50% 40%
+      id: f1-13
+    - image: media/gallery/f1-14.webp
+      caption: 'With Borhan Ul Arif at the carved wooden facade'
+      focus: 50% 40%
+      id: f1-14
+    - image: media/gallery/f1-15.webp
+      caption: 'With Borhan Ul Arif in the museum'
+      focus: 50% 40%
+      id: f1-15
+    - image: media/gallery/f1-16.webp
+      caption: 'An ivory chess set'
+      focus: 50% 40%
+      id: f1-16
+    - image: media/gallery/f1-17.webp
+      caption: 'An ivory carving of a court scene under a royal parasol'
+      focus: 50% 40%
+      id: f1-17
+    - image: media/gallery/f1-18.webp
+      caption: 'A metal model of a domed palace'
+      focus: 50% 40%
+      id: f1-18
+    - image: media/gallery/f1-19.webp
+      caption: 'A metal model of a building with minarets'
+      focus: 50% 40%
+      id: f1-19
+    - image: media/gallery/f1-20.webp
+      caption: 'Painted vases and blue and white plates'
+      focus: 50% 40%
+      id: f1-20
+    - image: media/gallery/f1-21.webp
+      caption: 'A painted plate with Arabic calligraphy'
+      focus: 50% 40%
+      id: f1-21
+    - image: media/gallery/f1-22.webp
+      caption: 'An old Arabic manuscript'
+      focus: 50% 40%
+      id: f1-22
+    - image: media/gallery/f1-23.webp
+      caption: 'A large metal basin'
+      focus: 50% 40%
+      id: f1-23
+    sort: '2026-12-12'
+    badge: POSTER PRESENTED
+  - key: d2
+    code: GAL-E1
+    title: Special session on BRACU FabLab
+    place: BRAC University Research Conference 2026 · Central Auditorium, Dhaka
+    date: 14 NOV 2026
+    story: The BRAC University Silver Jubilee Research Conference 2026 held a special session on BRACU FabLab, with the Project Director of the
+      HEAT Project, UGC, as chief guest. FabLab teams from the universities funded under HEAT talked about building a FabLab network across universities.
+      I attended with the BUET FabLab team, at the invitation of BRACU FabLab.
+    credit: 'Photos: BRACU FabLab'
+    photos:
+    - image: media/gallery/d2-1.webp
+      caption: Guests, speakers and panelists on stage
+      focus: 50% 45%
+      id: d2-1
+    - image: media/gallery/d2-2.webp
+      caption: 'BRACU FabLab: progress report'
+      focus: 50% 45%
+      id: d2-2
+    - image: media/gallery/d2-3.webp
+      caption: The BRACU FabLab booth
+      focus: 50% 45%
+      id: d2-3
+    - image: media/gallery/d2-4.webp
+      caption: 'Panel: building a FabLab network across universities'
+      focus: 50% 45%
+      id: d2-4
+    - image: media/gallery/d2-5.webp
+      caption: Prof. Dr. Tahsina Farah Sanam, Sub Project Manager, BUET FabLab, receives a token of appreciation
+      focus: 50% 45%
+      id: d2-5
+    - image: media/gallery/d2-6.webp
+      caption: 'Panel: FabLab collaboration'
+      focus: 50% 45%
+      id: d2-6
+    - image: media/gallery/d2-7.webp
+      caption: Attending the session with the BUET FabLab team
+      focus: 50% 45%
+      id: d2-7
+    - image: media/gallery/d2-8.webp
+      caption: Session discussion with the FabLab teams
+      focus: 50% 45%
+      id: d2-8
+    - image: media/gallery/d2-9.webp
+      caption: Networking after the session
+      focus: 50% 45%
+      id: d2-9
+    - image: media/gallery/d2-10.webp
+      caption: Guests at the BRACU FabLab booth
+      focus: 50% 45%
+      id: d2-10
+    sort: '2026-11-14'
+  - key: d1
+    code: GAL-E2
+    title: CAD and CAM for 4IR seminar
+    place: IAT, BUET
+    date: 12 SEP 2026
+    story: '"CAD and CAM for 4IR: 3D Modelling and Smart Manufacturing", a seminar organised by IAT, BUET, where I now work as FabLab Program
+      Engineer. Talks from the guests and two main speakers from NAS Tech Engineering, then tokens of appreciation for every speaker.'
+    photos:
+    - image: media/gallery/d1-1.webp
+      caption: Prof. Dr. Mohidus Samad Khan, Director, IAT, BUET, the chief guest
+      focus: 50% 30%
+      id: d1-1
+    - image: media/gallery/d1-2.webp
+      caption: 'The seminar banner: guests and speakers'
+      focus: 50% 30%
+      id: d1-2
+    - image: media/gallery/d1-3.webp
+      caption: Rifat Rahman, Assistant Professor, IAT, BUET, chair of the seminar
+      focus: 50% 30%
+      id: d1-3
+    - image: media/gallery/d1-4.webp
+      caption: MD. Abdullah Al Mamun, Multimodal Technologies, special guest
+      focus: 50% 30%
+      id: d1-4
+    - image: media/gallery/d1-5.webp
+      caption: Nuzhatul Islam Renan, Multimodal Technologies and NAS Tech Engineering, main speaker
+      focus: 50% 30%
+      id: d1-5
+    - image: media/gallery/d1-6.webp
+      caption: Md. Abdus Shakur Siam, NAS Tech Engineering, main speaker
+      focus: 50% 30%
+      id: d1-6
+    - image: media/gallery/d1-7.webp
+      caption: 'Md. Abdus Shakur Siam: PCB design, from concept to product'
+      focus: 50% 30%
+      id: d1-7
+    - image: media/gallery/d1-8.webp
+      caption: Mr. Fahad Bin Amin, Goodluck Stationery RFL Group, special guest
+      focus: 50% 30%
+      id: d1-8
+    - image: media/gallery/d1-9.webp
+      caption: Engr. Md. Abdullah-Al-Zunaid, Walton Home Appliances, special guest
+      focus: 50% 30%
+      id: d1-9
+    - image: media/gallery/d1-10.webp
+      caption: Prof. Dr. Tahsina Farah Sanam hands a token of appreciation to MD. Abdullah Al Mamun
+      focus: 50% 30%
+      id: d1-10
+    - image: media/gallery/d1-11.webp
+      caption: Prof. Dr. Tahsina Farah Sanam hands a token of appreciation to Engr. Md. Abdullah-Al-Zunaid
+      focus: 50% 30%
+      id: d1-11
+    - image: media/gallery/d1-12.webp
+      caption: A token of appreciation for Mr. Fahad Bin Amin, from a faculty member of IAT, BUET
+      focus: 50% 30%
+      id: d1-12
+    - image: media/gallery/d1-13.webp
+      caption: A token of appreciation for Nuzhatul Islam Renan, from a faculty member of IAT, BUET
+      focus: 50% 30%
+      id: d1-13
+    - image: media/gallery/d1-14.webp
+      caption: A token of appreciation for Md. Abdus Shakur Siam, from a faculty member of IAT, BUET
+      focus: 50% 30%
+      id: d1-14
+    - image: media/gallery/d1-15.webp
+      caption: Guests in the front row
+      focus: 50% 30%
+      id: d1-15
+    - image: media/gallery/d1-16.webp
+      caption: Guests and students in the audience
+      focus: 50% 30%
+      id: d1-16
+    - image: media/gallery/d1-17.webp
+      caption: A full seminar room
+      focus: 50% 30%
+      id: d1-17
+    sort: '2026-09-12'
   - key: c4
-    code: GAL-C1
-    title: B.Sc. thesis defence day
+    code: GAL-E3
+    title: Last viva day of my B.Sc.
     place: Dept. of IEM, KUET
     date: FEB 2025
-    story: The day I defended my B.Sc. thesis, supervised by <a class="zgl" href="https://www.kuet.ac.bd/iem/kibria" target="_blank" rel="noopener">Md.
-      Golam Kibria</a>. Classmates and friends from 2K19 came by for a photo, among them <a class="zgl" href="https://www.linkedin.com/in/md-saiful-islam-seam/"
+    story: My last viva day of the B.Sc. at IEM, KUET. Classmates and friends from 2K19 came by for a photo, among them <a class="zgl" href="https://www.linkedin.com/in/md-saiful-islam-seam/"
       target="_blank" rel="noopener">Md. Saiful Islam Seam</a> and <a class="zgl" href="https://www.linkedin.com/in/nasif-morshed-889766206/"
       target="_blank" rel="noopener">Nasif Morshed</a>.
     ratio: 3/4
-    featured: 3
+    featured: 2
     rest_label: CLASSMATES AND FRIENDS
-    rest_caption: Defence day, with classmates and friends from 2K19
+    rest_caption: Last viva day, with classmates and friends from 2K19
     photos:
-    - image: media/gallery/c4-1.webp
-      caption: With my supervisor, Md. Golam Kibria
-      focus: 50% 30%
-      id: c4-1
     - image: media/gallery/c4-2.webp
-      caption: On defence day
+      caption: On the last viva day
       focus: 50% 30%
       id: c4-2
     - image: media/gallery/c4-3.webp
@@ -447,69 +771,7 @@ chapters:
       caption: ''
       focus: 50% 30%
       id: c4-17
-  - key: c1
-    code: GAL-C2
-    title: Award of Excellence from DSW
-    place: KUET
-    date: AUG 2025
-    story: The Directorate of Students' Welfare, KUET honoured 51 students of the 2K19 batch for their contribution to extracurricular activities.
-      I received the Award of Excellence and a Certificate of Contribution.
-    photos:
-    - image: media/gallery/c1-1.webp
-      caption: Receiving the award on stage
-      focus: 50% 50%
-      id: c1-1
-    - image: media/gallery/c1-2.webp
-      caption: A handshake with the guests
-      focus: 50% 50%
-      id: c1-2
-    - image: media/gallery/c1-3.webp
-      caption: The Award of Excellence crest
-      focus: 50% 50%
-      id: c1-3
-    - image: media/gallery/c1-4.webp
-      caption: The award-giving ceremony
-      focus: 50% 50%
-      id: c1-4
-  - key: c2
-    code: GAL-C3
-    title: Farewell of 2K19
-    place: Dept. of IEM, KUET
-    date: AUG 2025
-    story: 'Farewell of 2K19 and reception of 2K23 and 2K24. Walked in as a dreamer, walked out as an engineer: the first graduate in my family
-      line.'
-    photos:
-    - image: media/gallery/c2-1.webp
-      caption: Receiving the farewell crest
-      focus: 50% 40%
-      id: c2-1
-    - image: media/gallery/c2-2.webp
-      caption: On stage at the farewell
-      focus: 50% 40%
-      id: c2-2
-    - image: media/gallery/c2-3.webp
-      caption: The 2K19 graduation crest
-      focus: 50% 40%
-      id: c2-3
-  - key: c3
-    code: GAL-C4
-    title: Term project presentation
-    place: Dept. of IEM, KUET
-    date: JUN 2024
-    story: Presenting our weight-based sorting machine (IPE 4002), built with Md. Shahriar Islam under the supervision of Md. Golam Kibria.
-    photos:
-    - image: media/gallery/c3-1.webp
-      caption: Presenting the design and the test results
-      focus: 50% 45%
-      id: c3-1
-    - image: media/gallery/c3-2.webp
-      caption: With the working model after the presentation
-      focus: 50% 45%
-      id: c3-2
-    - image: media/gallery/c3-3.webp
-      caption: With my project partner
-      focus: 50% 45%
-      id: c3-3
+    sort: '2025-02-08'
 other_images:
   b6-1: media/gallery/b6-1.webp
   b6-2: media/gallery/b6-2.webp

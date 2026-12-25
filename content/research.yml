@@ -98,6 +98,57 @@ published:
     with no significant difference detected in an exploratory paired test (W = 5.0, p = 0.625). The proposed YOLOv8 and HITL components were not
     empirically validated. The results therefore demonstrate policy-approximation feasibility under simulation and identify sensor and zone information
     as the dominant contributors, while real-factory validation remains essential.
+- key: icece
+  kind: c
+  year: '2026'
+  tags:
+  - CONFERENCE
+  - IEEE
+  - 1ST AUTHOR
+  - POSTER
+  title: Higher Peak-Conditional Coverage Can Be Operationally Inert in Forecast-Driven Battery Dispatch
+  venue: 14th ICECE 2026 · BUET, Dhaka · 10 to 12 Dec 2026 · poster session P2.3 · technically co-sponsored by IEEE Bangladesh Section ·
+    proceedings to IEEE Xplore
+  authors: Md. Zaid Hossain, Borhan Ul Arif
+  doi: null
+  metric: null
+  q: Does raising the peak coverage of day-ahead upper load forecasts change the battery plan and the billing peak of a factory?
+  m: One year of 15-minute load data from a steel plant in South Korea (35,040 records). Gradient-boosting 0.95-quantile forecasts 24 hours
+    ahead, a monotone regime-based conformal correction, and a daily MILP battery dispatch (300 kWh, 150 kW), evaluated on 82 complete days in
+    four windows.
+  f: Peak coverage rose from 39.8% to 41.5%, but the corrected forecast never crossed the controller's trigger, so discharge, the billing peak
+    (157.18 kWh) and cost stayed the same. Perfect foresight would cut the peak by 22.6%. The timing of the forecast peak, more than 2 hours
+    off on 59 of 82 days, matters more than wider bounds.
+  nums:
+  - value: 39.8 → 41.5%
+    label: peak coverage
+  - value: 0%
+    label: peak cut, both forecasts
+  - value: 22.6%
+    label: cut with perfect foresight
+  - value: 59 of 82
+    label: days with the peak over 2 h off
+  poster: icece_poster
+  poster_top: icece_poster_top
+  poster_pdf: icece_poster_pdf
+  postercap: POSTER · A0 · paper ID 169 · click to open, then zoom
+  photo: icece_photo
+  photocap: AT THE POSTER · ICECE 2026, BUET
+  how: icece1
+  howcap: 'FIG. 1 · Study workflow: frozen forecasts, upper-bound signals, a daily MILP, open-loop execution on the real load, then audits'
+  fig: icece4
+  figcap: 'FIG. 4 · Margin sweep: (a) peak coverage against annual-peak reduction, (b) planned against delivered discharge on 22 Nov'
+  look: Wider margins lift coverage to 90.1% but cut the peak by only 4.1%, because the battery discharges at the forecast apex, hours away from the real peak.
+  lic: © 2026 IEEE
+  more_figs:
+  - - icece2
+    - 'FIG. 2 · Industrial load and conformal coverage: (a) average 15-minute load profile, (b) coverage of 90% CQR intervals by horizon'
+  - - icece3
+    - 'FIG. 3 · 72 hours of window 3 around the annual maximum: the correction stays below the trigger, so dispatch and the 157.18 kWh peak do not change'
+  links:
+  - - ICECE 2026 ↗
+    - https://icece.org.bd/2026/
+  abstract: 'Probabilistic day-ahead load forecasts are often judged by coverage, but battery peak shaving is decided by an optimizer. We test whether higher peak-conditional coverage of upper load forecasts improves day-ahead battery dispatch at a small-scale South Korean steel plant (one year, 15-min resolution). Frozen gradient-boosting quantile models were evaluated in four chronological windows and passed to a daily mixed-integer linear programming (MILP) controller that pays only for demand above the running billing maximum. A monotone regime-wise conformal correction raised pooled peak coverage from 39.8% to 41.5% (five of 294 peak intervals, all in one window; exact McNemar p = 0.0625) but left the realized maximum at 157.18 kWh per interval, whereas perfect foresight reduced it by 22.6%. We prove that the controller stays idle whenever the forecast does not exceed the running maximum; forecast-driven plans were active on only 10 of 82 days, and on the annual-peak day the corrected forecast remained 4 kWh below this trigger. A diagnostic sweep of uniform margins raised peak coverage to 90.1% and active days to 55 but cut the annual peak by only 4.1%, because energy was deployed at a forecast apex that missed the realized apex by more than two hours on 59 of 82 days. Coverage gains matter operationally only when they cross the controller''s trigger and are correctly timed.'
 - key: qpain
   kind: c
   year: '2025'
@@ -228,6 +279,14 @@ figures:
   array1: media/research/res-array-fig1-workflow.webp
   qpain1: media/research/res-qpain-fig1-workflow.webp
   sop1: media/research/res-sop-fig1-process-flow.webp
+  icece1: media/research/res-icece-fig1-workflow.webp
+  icece2: media/research/res-icece-fig2-load-coverage.webp
+  icece3: media/research/res-icece-fig3-window3-dispatch.webp
+  icece4: media/research/res-icece-fig4-margin-sweep.webp
+  icece_poster: media/research/res-icece-poster.webp
+  icece_poster_top: media/research/res-icece-poster-top.webp
+  icece_poster_pdf: media/research/res-icece-poster.pdf
+  icece_photo: media/research/res-icece-at-the-poster.webp
   video:
   - media/edu/edu-thesis-video.mp4
   - media/edu/edu-thesis-video-poster.webp

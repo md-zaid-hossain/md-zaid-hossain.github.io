@@ -14,6 +14,7 @@ lead: A two-part case that holds the microphone and Bluetooth electronics of a l
   SOLIDWORKS and printed trial versions on an Ender-3 V2 Neo until the parts fitted. Fahim and his team later published the device at IEEE
   ICEEICT 2024.
 card:
+  position: 2
   category: 3D PRINTING
   filter: additive
   title: Wireless Stethoscope Case
@@ -24,12 +25,12 @@ card:
   - FDM print
   image: media/cards/pcg-case.webp
 hero:
-  turntable: media/proj_pcg/turntable.webp
-  glb: GLB 0.04 MB
+  turntable: media/proj_pcg/set-turntable.webp
+  glb: GLB 0.09 MB
   render: media/proj_pcg/hero.webp
   render_label: PRINT
   render_alt: The printed case joined to the stethoscope chest piece
-  model: media/proj_pcg/pcg.glb
+  model: media/proj_pcg/pcg-set.glb
 spec:
 - label: TYPE
   value: Case design for a research device <em>· 3D printing</em>
@@ -55,7 +56,7 @@ stats:
   label: case footprint
 - value: 1 h 28 min
   label: print of one shell
-- value: 0.04 MB
+- value: 0.09 MB
   label: web 3D model
 sections:
 - kind: photos
@@ -106,4 +107,4 @@ sections:
   - label: SLICING
     value: G-code for the Ender-3 V2 Neo <em>· part 3, 1 h 28 min</em>
   - label: WEB MODEL
-    value: GLB · 0.04 MB
+    value: GLB · 0.09 MB

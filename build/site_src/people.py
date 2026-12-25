@@ -16,6 +16,7 @@ LINKS = {
     "Md Al Amin": KU + "m.alamin", "M. A. Amin": KU + "m.alamin",
     "Tonoy Chowdhury": MIST_TONOY,
     "Mahabur Rahman Fahim": LI + "mahabur-rahman-fahim-aa0230119/",
+    "Prof. Dr. Tahsina Farah Sanam": LI + "tfsanam/",   # Professor, IAT, BUET; Sub Project Manager, BUET FabLab (Zaid, 23 Dec)
 }
 
 CSS = (".pln{color:inherit;border-bottom:1px dotted var(--line2);transition:color .25s ease,border-color .25s ease}"

@@ -33,18 +33,18 @@ CSS = """
 .dnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
 .dnote div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:14px;line-height:1.5;color:var(--body)}
 .dnote b{display:block;font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--acc-t);margin-bottom:4px}
-.epg{padding-top:56px}
-@media (max-width:760px){.epg{padding-top:30px}}
+.epg{padding-top:30px}   /* page head: less empty space under the menu (Zaid 23 Dec) */
+@media (max-width:760px){.epg{padding-top:18px}}
 .dopt{margin-top:40px;padding:26px 28px 34px;border:1px solid var(--line2);border-radius:12px}
 
 /* ---------- page frame ---------- */
-.epz .eph h1{font-size:44px;margin:10px 0 0}
-.epz .eph p{margin-top:10px;max-width:820px;font-size:16.5px;line-height:1.6;color:var(--body)}
-.est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);overflow:hidden}
-.est>div{padding:13px 16px;border-left:1px solid var(--line)}
+.epz .eph h1{font-size:44px;margin:6px 0 0}
+.epz .eph p{margin-top:6px;max-width:820px;font-size:16.5px;line-height:1.6;color:var(--body)}
+.est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);overflow:hidden}
+.est>div{padding:9px 16px;border-left:1px solid var(--line)}
 .est>div:first-child{border-left:0}
-.est b{display:block;font:500 20px 'IBM Plex Mono',monospace;color:var(--strong)}
-.est span{display:block;margin-top:2px;font-size:13px;color:var(--muted);white-space:nowrap}
+.est b{display:block;font:500 19px 'IBM Plex Mono',monospace;color:var(--strong)}
+.est span{display:block;margin-top:1px;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .egt{margin-top:22px}
 .edw{display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px;margin-top:44px}
 .eix{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;border-left:1px solid var(--line2)}
@@ -310,7 +310,7 @@ details.ec-c summary span.esl,.enx .sm span.esl{display:block;margin-top:3px;fon
   .dopt{margin-top:28px;padding:16px 10px 22px}
   .epz .eph h1{font-size:28.6px}   /* phone: 30 px after the type scale, same as every page title (21 Nov) */
   .est{grid-template-columns:1fr 1fr}.est>div:nth-child(3){border-left:0}.est>div:nth-child(n+3){border-top:1px solid var(--line)}
-  .est b{font-size:17px}.est span{font-size:12px}
+  .est>div{padding:8px 12px}.est b{font-size:16px}.est span{font-size:11.5px}
   .ecg{grid-template-columns:1fr}
   .etc{grid-template-columns:1fr;row-gap:1px}.etc>span{column-gap:12px}
   .etc a{white-space:normal}
@@ -577,7 +577,7 @@ def thesis():
         <div class="eft"><span>IF <b>{jif}</b> · CITESCORE <b>{cs}</b></span><a href="https://doi.org/{doi}" target="_blank" rel="noopener">DOI ↗</a></div>
       </div></div>
     <div class="efg">{figs}</div>
-    <div class="emore">Other papers written during the degree: Array (2026) · IEEE QPAIN (2025) · ICMERE (2025) · <a href="#">RESEARCH PAGE →</a></div>"""
+    <div class="emore">Other papers written during the degree: Array (2026) · IEEE QPAIN (2025) · IEOM (2025) · <a href="#">RESEARCH PAGE →</a></div>"""
 
 
 TP_PHOTO = "/_blob/7782aa4cc58ee34687d7dee78103571f"   # gallery c3-1: presenting the term project (Zaid, 22 Dec)
@@ -737,7 +737,7 @@ def page_body():
                    for tl, hid, body in (("--s1", "msc", msc), ("--s2", "bsc", bsc), ("--s3", "hsc", hsc), ("--s4", "ssc", ssc), ("--s5", "tests", tests)))
     return f"""
     <div class="epz">
-      <div class="eph"><div class="crumb">HOME / EDUCATION</div><h1 class="h1">Education</h1>
+      <div class="eph"><div class="crumb"><a href="#">HOME</a> / EDUCATION</div><h1 class="h1">Education</h1>
         <p>A part-time master's in industrial engineering and management at KUET, after a bachelor's in industrial and production engineering there, where I also did my first research and ran the FabLab's machines. School and college in Dhaka.</p></div>
       <div class="est"><div><b>3.45 / 4.00</b><span>B.Sc. CGPA</span></div><div><b>70</b><span>courses · 161.75 credits</span></div>
         <div><b>2</b><span>Q1 journal papers</span></div><div><b>5</b><span>CAD competition podiums</span></div></div>

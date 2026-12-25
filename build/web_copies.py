@@ -1,5 +1,6 @@
 """Smaller copies of the pictures, kept in the repository so jsDelivr can serve them:
   media/_thumbs/<path>.webp        800 px wide copy of every picture wider than 900 px (grids use it)
+  media/_thumbs/s400/<path>.webp   400 px wide copy of every picture wider than 500 px (small tiles and cards, 25 Dec)
   media/_thumbs/<path>-frame0.webp first frame of each 3D turntable sprite (shown at once while the sprite loads)
   media/_avif/<path>.avif          AVIF copy of every picture and thumb (about half the size of WebP)
 GitHub Actions runs this before every build and commits the new copies, so pictures added later
@@ -14,6 +15,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEDIA = os.path.join(REPO, "media")
 RASTER = (".webp", ".jpg", ".jpeg", ".png")
 THUMB_W = 800
+SMALL_W = 400       # small tiles (album tiles, cards) take this copy; the browser picks it by the tile's real width
 AVIF_Q = 55          # checked by eye on 21 Nov 2026: same look as the WebP at about half the size
 
 
@@ -30,6 +32,16 @@ def rel_files(sub=""):
 
 def thumb_rel(rel):
     return "_thumbs/" + os.path.splitext(rel)[0] + ".webp"
+
+
+def small_rel(rel):
+    return "_thumbs/s400/" + os.path.splitext(rel)[0] + ".webp"
+
+
+def make_small(im, out):
+    w, h = im.size
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    _rgb(im).resize((SMALL_W, round(h * SMALL_W / w)), Image.LANCZOS).save(out, "WEBP", quality=80, method=5)
 
 
 def frame0_rel(rel):
@@ -67,6 +79,11 @@ def make_all(verbose=True):
                 if not os.path.exists(out):
                     os.makedirs(os.path.dirname(out), exist_ok=True)
                     _rgb(im).resize((THUMB_W, round(h * THUMB_W / w)), Image.LANCZOS).save(out, "WEBP", quality=82, method=5)
+                    made += 1
+            if w > SMALL_W + 100 and not rel.endswith("-turntable.webp") and not os.path.basename(rel).startswith("turntable"):
+                out = os.path.join(MEDIA, small_rel(rel))
+                if not os.path.exists(out):
+                    make_small(im, out)
                     made += 1
             if (os.path.basename(rel).startswith("turntable") or rel.endswith("-turntable.webp")) and not rel.endswith("-frame0.webp"):
                 out = os.path.join(MEDIA, frame0_rel(rel))

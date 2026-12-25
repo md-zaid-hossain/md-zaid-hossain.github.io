@@ -43,6 +43,7 @@ The pages are the approved design (Claude Design canvas v221), reproduced exactl
 1. `python3 checks/content_check.py` prints `0 problems`.
 2. `python3 build/build.py` builds without errors and lists no links still `#`.
 3. `python3 checks/dashinv.py dist` prints 0; `python3 checks/widths.py dist` prints 0 problems.
+   `python3 checks/typescale.py dist` prints 0 problems (sizes, card titles and corners stay on the tokens in `build/site_src/tokens.py`).
 4. Look at the changed pages in all 6 themes at 1440, 768, 390 and 360 px.
 
 ## Text rules (visible text)

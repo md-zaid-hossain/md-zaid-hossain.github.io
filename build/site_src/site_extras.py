@@ -8,7 +8,7 @@ import site_parts as SP
 BK = lambda t, a: f'<a class="bkb" href="#"><s></s><s></s><s></s><s></s><span>{t}</span><i>{a}</i></a>'
 
 SHARE = "/_blob/1965184231d6e891b19ccfa9b6d23376"   # photos/share_image.jpg (media_scripts/share_image.py)
-NAV = ["Education", "Experience", "Research", "Projects", "Awards", "Gallery", "Contact"]   # Zaid 21 Nov: same order as the Home sections
+NAV = ["About", "Education", "Experience", "Research", "Projects", "Awards", "Gallery", "Contact"]   # About first (Zaid 24 Dec)   # Zaid 21 Nov: same order as the Home sections
 PROF = [("https://github.com/md-zaid-hossain", "GitHub"), ("https://www.linkedin.com/in/md-zaid-hossain", "LinkedIn"),
         ("https://www.researchgate.net/profile/Md-Zaid-Hossain", "ResearchGate"), ("https://scholar.google.com/citations?user=Fu6JmxIAAAAJ", "Scholar"),
         ("https://orcid.org/0009-0003-3301-3609", "ORCID"), ("https://grabcad.com/md.zaid.hossain-1", "GrabCAD")]
@@ -87,7 +87,7 @@ def menu_sheet(current=None, theme="dark"):
     extra = (f'<span class="mng" aria-hidden="true">{H.PINION_SW}</span>'
              '<div class="mnt" aria-hidden="true"><span>MZH · MENU</span><span>SHEET 1 OF 1</span><span><b>REV.</b> 2026.11</span></div>') if MENU_STYLE == "mB" else ""
     return (f'<div class="mnu{(" " + MENU_STYLE) if MENU_STYLE else ""}" id="mnu"><nav class="mnl" aria-label="Main">{links}</nav>'
-            f'<div class="mnr"><span class="mnk">ACCENT COLOUR</span>{H.swatches(theme)}</div>'
+            # no ACCENT COLOUR row: the gear panel in the header has accent and theme at every width (Zaid 25 Dec)
             f'{CVBTN}<div class="mnp">{prof}</div>{extra}</div>')
 
 

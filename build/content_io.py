@@ -120,9 +120,14 @@ def load_projects():
         pages.append(p)
         c = d.get("card")
         if c:
-            cards.append((p["key"], c["category"], c["filter"], c["title"], c["text"], list(c.get("tools", []))))
+            cards.append((p["key"], c["category"], c["filter"], c["title"], c["text"], list(c.get("tools", [])), c.get("position")))
             if c.get("image"):
                 imgs[p["key"]] = c["image"]
+    # a card with "position: N" is moved to place N on the Projects page; the rest keep part-number order
+    for t in sorted([t for t in cards if t[6]], key=lambda t: t[6]):
+        cards.remove(t)
+        cards.insert(t[6] - 1, t)
+    cards = [t[:6] for t in cards]
     # previous and next by part number, wrapping round
     for p in pages:
         i = [n for n, _ in chain].index(p["no"])

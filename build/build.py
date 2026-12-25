@@ -49,6 +49,7 @@ def render_all():
     import type_scale as TS, slideshow as S
     import build_projects as BP, build_education as BE, build_research as BR, build_ev as EV, build_experience as BX
     import build_awards as BA, build_gallery as BG, build_notfound as BN, project_pages as PP, research_am as RA
+    import build_about as BAB
     pages = {
         "/": ("Md. Zaid Hossain · Industrial engineer", lambda t: TS.apply(H.page(t, "x"))),
         "/projects/": ("Projects", lambda t: TS.apply(BP.projects_page(t, "x"))),
@@ -59,6 +60,7 @@ def render_all():
         "/education/": ("Education", lambda t: TS.apply(S.from_lightboxes(BE.education_page(t, "x"), BE.GROUPS))),
         "/awards/": ("Awards and certificates", lambda t: TS.apply(S.from_lightboxes(BA.awards_page(t, "x"), BA.GROUPS))),
         "/gallery/": ("Gallery", lambda t: TS.apply(BG.gallery_page(t, "x"))),
+        "/about/": ("About", lambda t: TS.apply(BAB.about_page(t, "x"))),
         "/404.html": ("Page not found", lambda t: TS.apply(BN.notfound_page(t, "x"))),
     }
     for p in PP.PAGES:
@@ -238,7 +240,7 @@ def media_paths(h):
     return re.sub(r"/_blob/([0-9a-f]{32})", lambda x: "/" + m[x.group(1)], h)
 
 
-NAV = {"Research": "/research/", "Projects": "/projects/", "Experience": "/experience/", "Awards": "/awards/",
+NAV = {"About": "/about/", "Research": "/research/", "Projects": "/projects/", "Experience": "/experience/", "Awards": "/awards/",
        "Gallery": "/gallery/", "Education": "/education/", "Contact": "/#s-contact", "Home": "/"}
 
 
@@ -247,14 +249,15 @@ def link_for(text, route, ctx):
     t = " ".join(_html.unescape(t).split())
     cv = "/" + SITE["cv"]
     rules = [
-        (r"^(\d\d )?(Research|Projects|Experience|Awards|Gallery|Education|Contact)( →)?$", lambda m: NAV[m.group(2)]),
+        (r"^(\d\d )?(About|Research|Projects|Experience|Awards|Gallery|Education|Contact)( →)?$", lambda m: NAV[m.group(2)]),
         (r"^(HOME|ZH Md\. Zaid Hossain|Md\. Zaid Hossain)$", "/"), (r"^PROJECTS$", "/projects/"), (r"^RESEARCH$", "/research/"),
         (r"^(CV|DOWNLOAD CV ↓|DOWNLOAD CV)$", cv),
         (r"^ALL REVISIONS →$", "https://github.com/md-zaid-hossain/md-zaid-hossain.github.io/commits/main"),
         (r"^All projects →$|^Projects page →$|^Selected client work", "/projects/"),
-        (r"^All publications →$|^RESEARCH PAGE →$|^→ 04 PUBLICATIONS|^← BACK TO Research$", "/research/"),
+        (r"^All publications →$|^RESEARCH PAGE →$|^→ 0[0-9] PUBLICATIONS|^← BACK TO Research$", "/research/"),
         (r"^STUDY PAGE →$", "/research/fdm-pla-study/"),
         (r"^Full timeline →$|^Roles and recognition", "/experience/"),
+        (r"^My story →$", "/about/"),
         (r"^Results & certificates →$|^Certificate of Achievement", "/education/"),
         (r"^→ 21 CERTIFICATIONS|^4× CSWA|^3× CHAMPION|^CAD competition results", "/awards/"),
         (r"^DSW · KUET", "/education/#b5"),
@@ -433,6 +436,9 @@ def shrink_photos(folder, longest=2400):
 # ------------------------------------------------------------------ loading speed
 VIEWER_CLASSES = {"sss", "elb", "vpv", "ssg", "vpvs"}   # full-screen viewers: their pictures stay full size
 THUMB_W = 800
+# grids whose pictures fill a box the page sizes (checked 25 Dec: no picture moves): only these take the 400 px copy with
+# sizes="auto"; elsewhere a picture may size itself from the file, which "auto" would change, so they keep the old rule
+SMALL_OK = {"zvm", "ssg", "card", "zawg", "zawxg", "ppg", "gal", "pgrid", "pgrid2", "pq", "feat3"}
 
 
 class _ImgSpots(__import__("html.parser").parser.HTMLParser):
@@ -455,7 +461,8 @@ class _ImgSpots(__import__("html.parser").parser.HTMLParser):
             inside = set().union(*self.stack, cls) if self.stack else cls
             # pieces whose attributes site.js swaps per theme (data-zs) are left exactly as built
             if "@zs" not in inside:
-                self.spots.append((self.lines[line - 1] + col, tag, bool(inside & VIEWER_CLASSES)))
+                # the album overview and filmstrip (class ssth) sit inside a viewer but show small copies
+                self.spots.append((self.lines[line - 1] + col, tag, bool(inside & VIEWER_CLASSES) and "ssth" not in inside, inside))
         if tag not in self.VOID:
             self.stack.append(cls)
 
@@ -495,6 +502,22 @@ def thumb(src):
         return "/media/" + rel, w
 
 
+def small(src):
+    """The 400 px copy (web_copies.py, or made here if missing) for pictures wider than 500 px, else None."""
+    from PIL import Image
+    full = _local(src)
+    if not full or "turntable" in os.path.basename(src):
+        return None
+    with Image.open(full) as im:
+        if im.size[0] <= WC.SMALL_W + 100:
+            return None
+        rel = WC.small_rel(src[len("/media/"):])
+        out = os.path.join(DIST, "media", rel)
+        if not os.path.exists(out):
+            WC.make_small(im, out)
+        return "/media/" + rel
+
+
 def avif_of(src):
     """/media/x.webp -> /media/_avif/x.avif when that copy exists"""
     if not src.startswith("/media/") or src.startswith("/media/_avif/"):
@@ -527,7 +550,7 @@ def fast_loading(html):
     shows its first frame at once while the whole sprite loads first."""
     spots = _ImgSpots(html).spots
     out, last = [], 0
-    for pos, tag, in_viewer in spots:
+    for pos, tag, in_viewer, inside in spots:
         end = html.index(">", pos) + 1
         t = html[pos:end]
         pre = post = ""
@@ -540,14 +563,26 @@ def fast_loading(html):
             m = re.search(r'\ssrc="([^"]+)"', t)
             if m and "srcset=" not in t:
                 src = m.group(1)
-                small, w = (None, 0) if in_viewer else thumb(src)
-                sizes = ' sizes="(max-width: 760px) 100vw, 50vw"'
-                if small:
-                    add += f' srcset="{small} {THUMB_W}w, {src} {w}w"' + sizes
-                a_full, a_small = avif_of(src), (avif_of(small) if small else None)
+                small_, w = (None, 0) if in_viewer else thumb(src)
+                tiny = None if (in_viewer or not (inside & SMALL_OK)) else small(src)
+                if tiny and not w:
+                    from PIL import Image
+                    with Image.open(_local(src)) as im:
+                        w = im.size[0]
+                # "auto": a lazy picture takes the copy that fits the width it really shows at (Chrome, Edge);
+                # other browsers use the old rule after the comma (25 Dec: small tiles took the 800 px copy before)
+                sizes = ' sizes="auto, (max-width: 760px) 100vw, 50vw"' if tiny else ' sizes="(max-width: 760px) 100vw, 50vw"'
+                cands = ([(tiny, WC.SMALL_W)] if tiny else []) + ([(small_, THUMB_W)] if small_ else [])
+                if cands:
+                    add += ' srcset="' + ", ".join(f"{p} {cw}w" for p, cw in cands + [(src, w)]) + '"' + sizes
+                a_full = avif_of(src)
+                a_cands = [(avif_of(p), cw) for p, cw in cands]
                 if a_full:
-                    srcset = f"{a_small} {THUMB_W}w, {a_full} {w}w" if (small and a_small) else a_full
-                    pre = f'<picture class="zp"><source type="image/avif" srcset="{srcset}"{sizes if (small and a_small) else ""}>'
+                    if cands and all(a for a, _ in a_cands):
+                        srcset = ", ".join(f"{a} {cw}w" for a, cw in a_cands + [(a_full, w)])
+                        pre = f'<picture class="zp"><source type="image/avif" srcset="{srcset}"{sizes}>'
+                    else:
+                        pre = f'<picture class="zp"><source type="image/avif" srcset="{a_full}">'
                     post = "</picture>"
                 ph = "" if in_viewer else placeholder(src)
                 if ph:
@@ -697,6 +732,8 @@ def main():
     by_no = {p["no"]: f"/projects/{p['slug']}/" for p in projs}
     by_no[3] = "/projects/ev-charging-station/"
     desc = {f"/projects/{p['slug']}/": re.sub(r"<[^>]+>", "", p["lead"])[:155].rsplit(" ", 1)[0] + "…" for p in projs}
+    desc["/about/"] = ("About Md. Zaid Hossain: why industrial engineering, what the lab taught him, where his research comes from, "
+                       "and the funded PhD in Industrial Engineering or Operations Research he is looking for.")
     desc["/research/fdm-pla-study/"] = ("How PLA bending bars were printed with four changing print settings and tested for bending, surface "
                                         "roughness and Shore D hardness. With Tonoy Chowdhury; results come with the paper.")
     status = (f'{SP.gear_icon()}<span><b>Working hours</b> · replies today</span>',

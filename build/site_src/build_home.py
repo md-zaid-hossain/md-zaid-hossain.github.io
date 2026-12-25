@@ -47,7 +47,18 @@ body{margin:0;background:var(--bg)}
 @media (max-width:400px){.rev .rvp{display:none}}
 @media (max-width:380px){.zh .est span,.zh .etm span,.zh .sb2 span{white-space:normal}.zh .etm b{white-space:nowrap}}
 @media (max-width:340px){.zh .etm b{font-size:.8rem}.zh .etm div{padding:8px 7px}}
-.nav{display:flex;gap:22px}   /* 7 links since 21 Nov (Education added), so 22 px instead of 30 */
+.hab{margin-top:44px}
+.habg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:16px;align-items:start}
+.habt p{margin:0 0 12px;max-width:760px;font-size:16.5px;line-height:1.7;color:var(--body)}
+.habt .more{display:inline-block;margin-top:4px}
+.habs{display:grid;gap:12px}
+.habs>div{border:1px solid var(--line2);border-radius:10px;background:var(--surface);padding:14px 16px}
+.habs>div.hlk{border-left:3px solid var(--acc);border-radius:0 10px 10px 0}
+.habs b{display:block;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--muted);margin-bottom:5px}
+.habs span{display:block;font:600 15.5px/1.4 'Space Grotesk',sans-serif;color:var(--strong)}
+@media (max-width:900px){.habg{grid-template-columns:1fr;gap:16px}}
+@media (max-width:760px){.hab{margin-top:30px}.habt p{font-size:15px}}
+.nav{display:flex;gap:18px}   /* 8 links since 24 Dec (About added); 22 px for 7, 30 px for 6 */
 .nav a{font-size:14px;font-weight:500;color:var(--body);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:var(--strong);border-bottom-color:var(--acc)}
 .nav a.on{color:var(--strong);border-bottom-color:var(--acc)}
@@ -121,8 +132,27 @@ body{margin:0;background:var(--bg)}
 .hin{position:relative;z-index:2;padding:40px 0 64px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center}
 .hc{display:flex;flex-direction:column;align-items:flex-start;gap:26px;min-width:0}
 .hfig{position:relative}
+/* medium screens (761 to 1179 px): the hero scales between the phone and the desktop sizes, so the name stays on one or two lines
+   and nothing wraps word by word (Zaid 24 Dec) */
+@media (min-width:761px) and (max-width:1179px){
+  .hin{grid-template-columns:minmax(0,1fr) clamp(300px,38vw,440px);gap:clamp(24px,3vw,48px);padding:32px 0 48px}
+  .hin .hc{gap:clamp(16px,2vw,26px)}
+  .hin .h1{font-size:clamp(44px,5.2vw,64px)!important}
+  .hin .lead{font-size:clamp(16.5px,1.8vw,21px)!important}
+  .hin .rev{font-size:11px;letter-spacing:.04em;padding:7px 12px}
+  .hin .focus{gap:6px 16px}.hin .focus li{font-size:14px}
+  .hin .deg3{font-size:14px}
+  .zh .hcy .stg{height:clamp(320px,40.6vw,470px)}   /* the figure stage shrinks with its column, no empty band under it */
+  .zh .pl .pll{font-size:10.5px;letter-spacing:.06em;text-align:center}
+  .stats .st{display:block;padding:18px 40px 18px 20px}.stats .st .n{font-size:30px}.stats .st .l{margin-top:10px}.stats .st .s{font-size:13.5px;margin-top:4px}
+  .stats .st .ar{top:18px;right:16px;transform:none}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .creds .cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.creds .cgrid .cr{grid-column:span 2}.creds .cgrid .cr:nth-child(n+4){grid-column:span 3}   /* 3 then 2: rows full */
+}
+@media (min-width:761px) and (max-width:880px){.hin .rev .rvp{display:none}}
 .rev{position:relative;padding:8px 14px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}
-.rev s{position:absolute;width:14px;height:14px;border:0 solid var(--acc)}
+.rev s{position:absolute;width:9px;height:9px;border:0 solid var(--acc)}
 .rev s:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px}
 .rev s:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
 .rev s:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
@@ -164,6 +194,13 @@ body{margin:0;background:var(--bg)}
 .st .ar{position:absolute;top:22px;right:22px;font-size:18px;color:var(--muted);transition:transform .2s,color .2s}
 .st:hover{background:var(--surface2)}
 .st:hover .ar{color:var(--acc-t);transform:translateX(3px)}
+/* stats in one line each: number on the left, label and note beside it (Zaid 22 Dec: less empty space) */
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;align-items:center;padding:18px 46px 18px 22px}
+.st .n{grid-row:1/3;min-width:1.9em;font-size:36px}
+.st .l{margin-top:0;align-self:end}
+.st .s{margin-top:4px;align-self:start;line-height:1.45}
+.st .ar{top:50%;right:18px;transform:translateY(-50%)}
+.st:hover .ar{transform:translate(3px,-50%)}
 
 /* sections */
 .sec{position:relative;padding-top:104px}
@@ -292,7 +329,7 @@ body{margin:0;background:var(--bg)}
 .cta .act .btn{width:100%}
 
 /* footer */
-.ftr{position:relative;margin-top:48px;border-top:1px solid var(--line);background:var(--header)}
+.ftr{position:relative;margin-top:36px;border-top:1px solid var(--line);background:var(--header)}
 .ftr .wrap{display:grid;grid-template-columns:1fr auto auto;gap:32px;align-items:center;padding-top:28px;padding-bottom:28px}
 .ftr .cp{font-size:14px;color:var(--muted)}
 .ftr .cp b{font-weight:600;color:var(--strong)}
@@ -356,7 +393,7 @@ body{margin:0;background:var(--bg)}
   .tbn{padding:16px 20px}
   .cta{grid-template-columns:1fr;padding:28px 22px;gap:24px}
   .cta .h2{font-size:26px}
-  .ftr{margin-top:36px}
+  .ftr{margin-top:28px}
   .ftr .wrap{grid-template-columns:1fr;gap:16px}
 }
 """
@@ -367,6 +404,23 @@ ICON_MAIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hi
 SUN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="5" stroke="C" stroke-width="2"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="C" stroke-width="2" stroke-linecap="round"/></svg>'
 MOON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="C" stroke-width="2" stroke-linejoin="round"/></svg>'
 MENU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+
+
+# NOW and LOOKING FOR beside the About text as ruled rows, no box (Zaid 24 Dec, round 12, option B)
+_HAB_ROWS = """<div class="hrw"><div><span class="k">NOW</span><span class="v">Fab Lab Program Engineer</span><span class="s">IAT, BUET · M.Sc. student, KUET</span></div>
+          <div><span class="k a">LOOKING FOR</span><span class="v">A funded PhD</span><span class="s">Industrial Engineering or Operations Research</span></div></div>"""
+HAB_SIDE = _HAB_ROWS
+HTB_CSS = """
+.habg:has(.hrw){gap:40px}
+.hrw{display:grid;align-content:start;border-top:1px solid var(--line2)}
+.hrw>div{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.hrw .k{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}
+.hrw .k.a{color:var(--acc-t)}
+.hrw .v{font:600 18px/1.35 'Space Grotesk',sans-serif;color:var(--strong)}
+.hrw .s{font-size:14.5px;line-height:1.5;color:var(--body)}
+@media (max-width:900px){.habg:has(.hrw){gap:18px}}
+@media (max-width:760px){.hrw .v{font-size:16.5px}.hrw .s{font-size:13.5px}}
+"""
 
 
 def logo_strip():
@@ -569,7 +623,7 @@ def page(theme, title, polish=True, scroll=None):  # readability polish approved
     _saved = dict(HP.G3D_ASSETS)
     HP.G3D_ASSETS.update(HP.G1_BY_THEME.get(theme, {}))
     css = CSS
-    css = BACKDROP_CSS + GEAR3D_CSS + CLOCK_CSS + css.replace("VARS", T["vars"])
+    css = BACKDROP_CSS + GEAR3D_CSS + CLOCK_CSS + css.replace("VARS", T["vars"]) + HTB_CSS
     if polish:
         css += POLISH_CSS + (POLISH_DARK_VARS if theme.startswith("dark") else "")
     import site_parts as SP
@@ -625,7 +679,7 @@ def page(theme, title, polish=True, scroll=None):  # readability polish approved
     <div class="wrap">
       <a class="brand" href="#" aria-label="Home"><i>{LM.mark()}</i><b>Md. Zaid Hossain</b></a>
       <nav class="nav" aria-label="Main">
-        <a href="#">Education</a><a href="#">Experience</a><a href="#">Research</a><a href="#">Projects</a><a href="#">Awards</a><a href="#">Gallery</a><a href="#">Contact</a>
+        <a href="#">About</a><a href="#">Education</a><a href="#">Experience</a><a href="#">Research</a><a href="#">Projects</a><a href="#">Awards</a><a href="#">Gallery</a><a href="#">Contact</a>
       </nav>
       <div class="hact">
         <a class="cvbtn" href="#">{ICON_CV}CV</a>
@@ -662,18 +716,29 @@ def page(theme, title, polish=True, scroll=None):  # readability polish approved
     {logo_strip()}
 
     <section class="stats" aria-label="Highlights">
-      <a class="st" href="#"><span class="ar" aria-hidden="true">→</span><div class="n">04</div><div class="l">PUBLICATIONS</div><div class="s">2 journal · 2 conference</div></a>
+      <a class="st" href="#"><span class="ar" aria-hidden="true">→</span><div class="n">05</div><div class="l">PUBLICATIONS</div><div class="s">2 journal · 3 conference</div></a>
       <a class="st" href="#"><span class="ar" aria-hidden="true">→</span><div class="n">30+</div><div class="l">CAD AND 3D PROJECTS</div><div class="s">academic · competition · self-practice</div></a>
       <a class="st" href="#"><span class="ar" aria-hidden="true">→</span><div class="n">21</div><div class="l">CERTIFICATIONS</div><div class="s">plus 3 CAD championships and an ISCEA scholarship</div></a>
     </section>
 
+
+    <!-- About, short (Zaid 24 Dec, option C): who, now, what he is looking for; the full story on the About page -->
+    <section class="hab" aria-labelledby="s-about">
+      <div class="eb"><span class="ebd"></span><span class="ebt" id="s-about">ABOUT</span><span class="ebl"></span></div>
+      <div class="habg">
+        <div class="habt"><p>I studied Industrial and Production Engineering at KUET and am now doing a part-time M.Sc. in Industrial Engineering and Management there, while I work as Fab Lab Program Engineer at IAT, BUET.</p>
+          <p>My interest is operations research and optimization: using them, with data and machine learning, to make manufacturing processes and whole industrial operations run more efficiently.</p>
+          <a class="more" href="#">My story →</a></div>
+        {HAB_SIDE}
+      </div>
+    </section>
 
     <!-- Credentials & honors -->
     <section class="creds" aria-labelledby="s-creds">
       <div class="eb"><span class="ebd"></span><span class="ebt" id="s-creds">CREDENTIALS &amp; HONORS</span><span class="ebl"></span></div>
       <div class="cgrid">
         <a class="card cr" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-3WTCQ4G7A5"><span class="crk">CSWP</span><span class="t">Certified SOLIDWORKS Professional</span><span class="s">Dassault Systèmes · 2025</span><span class="v">VERIFY ↗</span></a>
-        <a class="card cr" href="https://www.iscea.org/verify-certification"><span class="crk">CSCA™</span><span class="t">Certified Supply Chain Analyst</span><span class="s">ISCEA · 2025</span><span class="v">VERIFY ↗</span></a>
+        <a class="card cr" href="https://www.iscea.org/verify-certification"><span class="crk">CSCA™</span><span class="t">Certified Supply Chain Analyst</span><span class="s">International Supply Chain Education Alliance (ISCEA) · 2025</span><span class="v">VERIFY ↗</span></a>
         <a class="card cr" href="#"><span class="crk">4× CSWA</span><span class="t">SOLIDWORKS Associate</span><span class="s">Mechanical Design · Simulation · Additive Mfg · Sustainability</span><span class="v">VERIFY ALL FOUR →</span></a>
         <a class="card cr" href="#"><span class="crk">3× CHAMPION</span><span class="t">National CAD competitions</span><span class="s">Technomize 1.0 · CAD Rush 1.0 · MECHCELLENCE 1.0</span><span class="v">ALL AWARDS →</span></a>
         <a class="card cr" href="#"><span class="crk">DSW · KUET</span><span class="t">Award of Excellence</span><span class="s">and a Certificate of Contribution for extracurricular work · 2025</span><span class="v">CAMPUS ROLES →</span></a>
@@ -895,3 +960,12 @@ if __name__ == "__main__":
     open(f"{out}/Scores.dc.html", "w").write(TS.apply(scores_page("dark", "Tests: after results (dark)")))
     open(f"{out}/ScoresLight.dc.html", "w").write(TS.apply(scores_page("light", "Tests: after results (light)")))
     print("written")
+
+
+# round 13 proposal (env ZH_R13=1): Home ordered for a PhD supervisor; see home_r13.py
+_page_base = page
+
+
+def page(*a, **k):
+    import home_r13 as R13
+    return R13.apply(_page_base(*a, **k))

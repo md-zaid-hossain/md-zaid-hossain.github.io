@@ -2,6 +2,7 @@
 """Parts approved on the proposal board (Zaid, 2026-11-17) and now used on the real pages:
 hero facts table with the turning-gear indicator, rotating hero figure (A landscape -> B gear -> C QC),
 part-sheet project cards, footer with revision table + green factory, printer figure for the Projects header."""
+import os
 import math
 import or_figs as OR
 import or_figs2 as OR2
@@ -63,14 +64,21 @@ def part_card(key, cat, title, tags, img_html):
         </a>'''
 
 
+# site revisions, newest first: one row per push that changed what visitors see (Zaid 24 Dec). Add a row at each such push.
+REVS = [("C", "2026-12", "ICECE 2026 paper, About page, new gallery albums"),
+        ("B", "2026-11", "FDM study page, faster phone pages, ZAID logo"),
+        ("A", "2026-11", "First release")]
+REV_ROWS = "".join(f'<tr><td class="r">{r}</td><td class="d">{d}</td><td>{t}</td></tr>' for r, d, t in REVS)
+
+
 def footer(clock_now, dark=True):
     # profile links with a small dot between each, so the six words read as separate items
     prof = [("https://github.com/md-zaid-hossain", "GITHUB"), ("https://www.linkedin.com/in/md-zaid-hossain", "LINKEDIN"),
             ("https://www.researchgate.net/profile/Md-Zaid-Hossain", "RESEARCHGATE"), ("https://scholar.google.com/citations?user=Fu6JmxIAAAAJ", "SCHOLAR"),
             ("https://orcid.org/0009-0003-3301-3609", "ORCID"), ("https://grabcad.com/md.zaid.hossain-1", "GRABCAD")]
     links = '<i class="efd" aria-hidden="true"></i>'.join(f'<a href="{u}">{t}</a>' for u, t in prof)
-    revs = """<div class="revs"><div><table><thead><tr><th>REV</th><th>DATE</th><th>WHAT CHANGED<span class="lg"> ON THIS SITE</span></th></tr></thead><tbody>
-          <tr><td class="r">A</td><td class="d">2026-11</td><td>First release</td></tr>
+    revs = f"""<div class="revs"><div><table><thead><tr><th>REV</th><th>DATE</th><th>WHAT CHANGED<span class="lg"> ON THIS SITE</span></th></tr></thead><tbody>
+          {REV_ROWS}
         </tbody></table><a class="all" href="#">ALL REVISIONS →</a></div></div>"""
     return f'''
   <footer class="ftr ftrx">
@@ -118,10 +126,12 @@ BASE_CSS = """
 .pcx h3{margin:0;padding:14px 20px 4px;font:600 19px/1.25 'Space Grotesk',sans-serif;color:var(--strong)}
 .pcx .spec{margin:8px 20px 18px}
 .pcx:hover .ph2{border-bottom-color:var(--line2)}
-/* footer: revision table + factory beside it */
-.ftr.ftrx .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding-top:18px;padding-bottom:20px;align-items:end}
-.ftrx .fs3{height:140px;width:auto;max-width:100%;margin-left:auto;overflow:hidden}   /* Zaid 22 Dec: footer more compact */
-@media (max-width:760px){.ftrx .fs3{height:96px;margin:0 auto}}
+/* footer: revision table + factory beside it; stacked only on narrow phones (Zaid 22 Dec) */
+.ftr.ftrx .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 32px;padding-top:10px;padding-bottom:14px;align-items:end}   /* Zaid 22 Dec: less space again */
+.ftrx .fs3{width:100%;height:auto}   /* Zaid 22 Dec: factory fills its column again; only the empty sky above the turbines is cut (viewBox) */
+@media (max-width:520px){.ftr.ftrx .wrap{grid-template-columns:1fr;gap:10px}.ftr.ftrx nav{justify-self:start}}
+@media (min-width:521px) and (max-width:760px){.ftr.ftrx .wrap{gap:10px 18px}.ftrx .revs th,.ftrx .revs td,.ftrx .revs .all{padding-left:10px;padding-right:10px}}
+@media (max-width:520px){.ftrx .fs3{height:96px;width:auto;max-width:100%;margin:0 auto}}
 .ftr.ftrx nav{justify-self:end}
 /* footer profile links: dot separators between words */
 .ftr nav{align-items:center;column-gap:13px!important}
@@ -137,12 +147,12 @@ BASE_CSS = """
 .ftr.ftrx .cp{grid-column:1}
 .ftrx .fsc{align-self:end;min-width:0}
 .ftrx .revs{align-self:end;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--surface)}
-.ftrx .revs table{width:100%;border-collapse:collapse;font-size:13.5px}
-.ftrx .revs th{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--muted);text-align:left;padding:6px 14px;border-bottom:1px solid var(--line2)}
-.ftrx .revs td{padding:6px 14px;border-top:1px solid var(--line);color:var(--text)}
-.ftrx .revs td.r{font:700 13px 'IBM Plex Mono',monospace;color:var(--acc-t);width:56px}
-.ftrx .revs td.d{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--body);white-space:nowrap;width:96px}
-.ftrx .revs .all{display:block;padding:6px 14px;border-top:1px solid var(--line);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--acc-t)}
+.ftrx .revs table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45}
+.ftrx .revs th{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--muted);text-align:left;padding:5px 12px;border-bottom:1px solid var(--line2)}
+.ftrx .revs td{padding:5px 12px;border-top:1px solid var(--line);color:var(--text)}
+.ftrx .revs td.r{font:700 12px 'IBM Plex Mono',monospace;color:var(--acc-t);width:48px}
+.ftrx .revs td.d{font:500 11px 'IBM Plex Mono',monospace;color:var(--body);white-space:nowrap;width:84px}
+.ftrx .revs .all{display:block;padding:5px 12px;border-top:1px solid var(--line);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--acc-t)}
 /* projects header with the printer */
 .phg{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px;align-items:center}
 .phf{overflow:hidden}
@@ -217,7 +227,7 @@ BASE_CSS = """
   .zh .th{height:160px!important}
   .zh .more-card{min-height:0!important;padding:28px 20px!important}
   .zh .feat .fi{min-height:190px!important}
-  .zh .ftr{margin-top:28px!important}
+  .zh .ftr{margin-top:20px!important}
   .zh .ctx{padding:22px 18px!important;gap:22px!important}
   .zh .cact{margin-top:18px!important}
   .zh .pub{padding:16px 18px!important}
@@ -231,8 +241,8 @@ BASE_CSS = """
   .zh .hcy .g3d .pl3{transform:translateX(28px) scale(.74) rotateX(57deg) rotateZ(-24deg)}
 }
 @media (max-width:760px){
-  .ftr.ftrx .wrap{grid-template-columns:1fr}.ftr.ftrx nav{justify-self:start}
   .ftrx .revs td.d{width:auto}
+  .ftrx .revs table{font-size:12px!important}.ftrx .revs td.r{width:36px}
   .hcy.solo .stg{height:380px}
   .hcy.solo .sl{display:flex;flex-direction:column;justify-content:center}
   .hcy .hcl{position:relative;z-index:3;padding-bottom:6px}

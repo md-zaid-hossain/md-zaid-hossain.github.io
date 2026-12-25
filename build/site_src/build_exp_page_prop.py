@@ -233,7 +233,7 @@ def page_body():
                    for tl, hid, body in (("--w1", "work", work), ("--w4", "trn", trn), ("--w3", "camp", camp), ("--w2", "free", free)))
     return f"""
     <div class="epz">
-      <div class="eph"><div class="crumb">HOME / EXPERIENCE</div><h1 class="h1">Experience</h1>
+      <div class="eph"><div class="crumb"><a href="#">HOME</a> / EXPERIENCE</div><h1 class="h1">Experience</h1>
         <p>Fabrication labs, CAD for clients and service on campus: a lab programme engineer at IAT, BUET now, after a year and a half running the FabLab machines at KUET, with freelance CAD work alongside since 2023.</p></div>
       <div class="est"><div><b>3</b><span>roles since 2023</span></div><div><b>{len(X.JOBS)}</b><span>client CAD jobs</span></div>
         <div><b>18</b><span>months in the KUET FabLab</span></div><div><b>{len(X.CAMPUS)}</b><span>campus roles and awards</span></div></div>

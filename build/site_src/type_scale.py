@@ -47,7 +47,7 @@ KEEP = (".ftr", "footer", ".qg", ".etm span", ".ixs", ".ect2")
 
 # small fixes after scaling (narrow phones)
 EXTRA = """
-@media (max-width:420px){.est>div{padding:12px 12px}.est span{font-size:.75rem}}
+@media (max-width:420px){.est>div{padding:8px 12px}.est span{font-size:.75rem}}
 """
 
 
@@ -71,8 +71,17 @@ def apply(html):
     h = re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _rules(m.group(2)) + m.group(3), h, flags=re.S)
     import phone_fit as PF          # phone sizes (approved 24 Nov 2026), in px after the scale
     h = h.replace("</style>", EXTRA + PF.CSS + "</style>", 1)
+    import badges as BG             # section number badges (proposal 22 Dec)
+    h = BG.apply(h)
     h = re.sub(r'(style=")([^"]*)(")', lambda m: m.group(1) + _css(m.group(2)) + m.group(3), h)
     h = re.sub(r"\x00SVG(\d+)\x00", lambda m: svgs[int(m.group(1))], h)
     import site_extras as SX        # mark the current page in the phone menu too
     import videoplayer as VP        # full-screen players for the video panels on this page
-    return VP.inject(SX.mark_current(h))
+    import tokens as TK              # design tokens (round 11 proposal, env ZH_TOKENS=1)
+    import header_r14 as HR                # desktop header proposal (round 14, env ZH_R14=A, B or C)
+    import header_r15 as H15               # header boxes and turning gears (round 15 proposal, env ZH_R15=1 or 2)
+    import eyebrow_r16 as E16              # section numbers and the About mark (round 16 proposal, env ZH_R16=1, 2 or 3)
+    import index_r17 as I17                # ON THIS PAGE index on phones and tablets (round 17 proposal, env ZH_R17=A or B)
+    import symbols_r19 as S19              # list and filter symbols on labels (round 19 proposal, env ZH_R19=1)
+    import speed as PS                     # speed: FIG. A in two layers, short map outlines (25 Dec)
+    return PS.apply(S19.apply(I17.apply(E16.apply(H15.apply(HR.apply(TK.apply(VP.inject(SX.mark_current(h)))))))))

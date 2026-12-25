@@ -8,6 +8,7 @@ P = RP.P
 import slideshow as S
 
 GROUPS = [(f"rs-{k}", "FIGURES", [f"lb-{k}-how", f"lb-{k}-res"]) for k in ("wmsd", "array", "qpain", "sop")]  # HOW and RESULT of each paper
+GROUPS.append(("rs-icece", "PHOTO, POSTER AND FIGURES", ["lb-icece-pho", "lb-icece-pos", "lb-icece-how", "lb-icece-more1", "lb-icece-more2", "lb-icece-res"]))   # ICECE 2026: photo, poster (zoom to read), then the paper figures 1 to 4
 
 
 def body():

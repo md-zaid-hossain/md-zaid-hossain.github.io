@@ -68,6 +68,9 @@ content:
     - name: image
       label: Picture
       type: image
+    - name: position
+      label: Position
+      type: number
   - name: hero
     label: Hero
     type: object
@@ -247,9 +250,6 @@ content:
       - name: story
         label: Story
         type: text
-      - name: credit
-        label: Photo credit (third-party photos)
-        type: string
       - name: photos
         label: Photos
         type: object
@@ -268,6 +268,15 @@ content:
           hidden: true
           type: string
         list: true
+      - name: sort
+        label: Sort
+        type: string
+      - name: badge
+        label: Badge
+        type: string
+      - name: credit
+        label: Photo credit (third-party photos)
+        type: string
       - name: ratio
         label: Ratio
         hidden: true
@@ -539,6 +548,35 @@ content:
     - name: abstract
       label: Abstract
       type: text
+    - name: poster
+      label: Poster
+      type: string
+    - name: poster_top
+      label: Poster top
+      type: string
+    - name: poster_pdf
+      label: Poster pdf
+      type: string
+    - name: postercap
+      label: Postercap
+      type: string
+    - name: photo
+      label: Photo
+      type: string
+    - name: photocap
+      label: Photocap
+      type: string
+    - name: lic
+      label: Lic
+      type: string
+    - name: more_figs
+      label: More figs
+      type: string
+      list: true
+    - name: links
+      label: Links
+      type: string
+      list: true
     - name: open
       label: Open
       type: string
@@ -617,6 +655,30 @@ content:
       type: image
     - name: sop1
       label: Sop1
+      type: image
+    - name: icece1
+      label: Icece1
+      type: image
+    - name: icece2
+      label: Icece2
+      type: image
+    - name: icece3
+      label: Icece3
+      type: image
+    - name: icece4
+      label: Icece4
+      type: image
+    - name: icece_poster
+      label: Icece poster
+      type: image
+    - name: icece_poster_top
+      label: Icece poster top
+      type: image
+    - name: icece_poster_pdf
+      label: Icece poster pdf
+      type: file
+    - name: icece_photo
+      label: Icece photo
       type: image
     - name: video
       label: Video

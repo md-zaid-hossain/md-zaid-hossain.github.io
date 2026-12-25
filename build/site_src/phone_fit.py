@@ -99,4 +99,33 @@ CSS = """
   .zh .ecm .efn{font-size:12px!important}
   .zh .rev{font-size:11px!important;letter-spacing:.04em!important;padding:6px 12px!important}
 }
+/* Home stats on phones: three short rows, number on the left (Zaid 22 Dec) */
+@media (max-width:760px){
+  .zh .stats{margin-top:12px!important}
+  .zh .st{padding:10px 36px 10px 14px!important;column-gap:12px}
+  .zh .st .n{font-size:22px!important}
+  .zh .st .l{font-size:11.5px!important;letter-spacing:.05em}
+  .zh .st .s{font-size:12.5px!important;margin-top:2px;line-height:1.4}
+  .zh .st .ar{right:12px;font-size:15px}
+}
+/* project cards on wide phones and small tablets (521 to 760 px): picture left, text right (proposal 22 Dec) */
+@media (min-width:521px) and (max-width:760px){
+  .zh .pcx{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;overflow:hidden}
+  .zh .pcx .th{grid-column:1;grid-row:1/-1;height:auto!important;min-height:200px;border-bottom:0;border-right:1px solid var(--line)}
+  .zh .pcx>:not(.th){grid-column:2;min-width:0}
+  .zh .pcx .spec>span{font-size:13px!important}
+  .zh .pcx .spec>span.k{font-size:10.5px!important}
+}
+/* breadcrumb links look clickable on every page: dotted line, theme colour on hover (Zaid 22 Dec) */
+.crumb a{color:var(--body);border-bottom:1px dotted var(--line2);padding-bottom:1px;transition:color .2s,border-color .2s}
+.crumb a:hover,.crumb a:focus-visible{color:var(--acc-t);border-bottom-color:var(--acc-t)}
+/* credential cards: smaller note line (Zaid 22 Dec) */
+.zh .cr .s{font-size:12.5px!important;line-height:1.45}
+@media (max-width:760px){.zh .cr .s{font-size:12px!important}}
+/* phone hero: about 28 px from DOWNLOAD CV to the figure, about 20 px from the figure to FIG. A B C; each figure centred in its stage (Zaid 22 Dec) */
+@media (max-width:760px){
+  .zh .hin{gap:14px!important;padding-top:22px!important}   /* a little more space under the menu before PORTFOLIO REV (Zaid 23 Dec) */
+  .zh .hcy .hcl{padding-top:0!important}
+  .zh .hcy .sl0 .lsv{width:112%!important;max-width:none!important;margin-left:-6%}   /* FIG. A drawing has wide empty edges: a little larger, so all three figures fill the stage alike */
+}
 """

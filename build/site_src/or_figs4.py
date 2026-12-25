@@ -507,7 +507,7 @@ def footer3_scene(dark=True):
                 f'<circle cx="{cx-R*0.25:.1f}" cy="{cy-R*0.6:.1f}" r="{R*0.3:.1f}" fill="#FFFFFF" fill-opacity=".12"/>')
 
     W = 640
-    o = [f'<svg class="fs3" viewBox="0 0 {W} 210" preserveAspectRatio="xMaxYMax meet" role="img" '
+    o = [f'<svg class="fs3" viewBox="0 12 {W} 198" preserveAspectRatio="xMaxYMax meet" role="img" '
          'aria-label="Green factory: solar saw-tooth roof, office, loading dock, warehouse, conveyor, rain-water tank, wind turbines and a delivery truck">',
          '<defs><linearGradient id="hl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E9E6E" stop-opacity=".30"/>'
          '<stop offset="1" stop-color="#3E9E6E" stop-opacity=".04"/></linearGradient>'

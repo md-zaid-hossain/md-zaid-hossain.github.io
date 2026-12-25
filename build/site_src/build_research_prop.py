@@ -54,16 +54,19 @@ details.rzab p{margin:8px 0 4px;font-size:13.5px;line-height:1.65;color:var(--bo
 .rzo .rztg em{color:var(--acc-t)}
 .rzo p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--body);max-width:900px}
 .rzo p.rzn{color:var(--muted);font-size:13.5px}
-.edw.rzw{timeline-scope:--q1,--q2,--r11,--r12,--r21}
+.edw.rzw{timeline-scope:--q1,--q2,--r11,--r12,--r21,--r22}
+.est.e5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rzfr.rzph{padding:0;background:#0B0D11}.rzfr.rzph img{height:100%;object-fit:contain}
+.rzfr.rzps{padding:0;background:#F3F1EC}.rzfr.rzps img{width:100%;height:100%;object-fit:cover;object-position:top}
 .rzmd{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%}
 .rzpn,.rzp{min-width:0;width:100%}
 .rzr{position:absolute;opacity:0;pointer-events:none}
 .rztb{display:inline-flex;align-self:flex-start;border:1px solid var(--line2);border-radius:8px;padding:3px;gap:2px;background:var(--surface)}
 .rztb label{cursor:pointer;padding:5px 12px;border-radius:5px;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted);transition:background .25s ease,color .25s ease}
 .rztb label:hover{color:var(--strong)}
-.rzr.v1:checked~.rztb .rzu1,.rzr.v2:checked~.rztb .rzu2,.rzr.v3:checked~.rztb .rzu3{background:var(--acc-soft);color:var(--acc-t)}
+.rzr.v1:checked~.rztb .rzu1,.rzr.v2:checked~.rztb .rzu2,.rzr.v3:checked~.rztb .rzu3,.rzr.v4:checked~.rztb .rzu4{background:var(--acc-soft);color:var(--acc-t)}
 .rzp{display:none;flex-direction:column;gap:8px;animation:rzin .35s ease}
-.rzr.v1:checked~.rzpn .rzq1,.rzr.v2:checked~.rzpn .rzq2,.rzr.v3:checked~.rzpn .rzq3{display:flex}
+.rzr.v1:checked~.rzpn .rzq1,.rzr.v2:checked~.rzpn .rzq2,.rzr.v3:checked~.rzpn .rzq3,.rzr.v4:checked~.rzpn .rzq4{display:flex}
 @keyframes rzin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .rzfr{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:8px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in;transition:box-shadow .35s ease}
 .rzfr:hover{box-shadow:0 8px 22px rgba(0,0,0,.16)}
@@ -77,13 +80,16 @@ details.rzab p{margin:8px 0 4px;font-size:13.5px;line-height:1.65;color:var(--bo
 .rzvd{position:relative;border-radius:8px;overflow:hidden;background:#0B0D11;border:1px solid var(--line)}
 .rzvd video{display:block;width:100%;height:auto}
 .rzvd span{position:absolute;left:10px;top:9px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:rgba(255,255,255,.78);background:rgba(10,12,16,.55);padding:3px 7px;border-radius:4px}
-@media (max-width:1100px){.rzc{grid-template-columns:1fr}.rzf{border-left:0;border-top:1px solid var(--line2)}.rzf label{max-width:620px}}
+@media (max-width:1100px){.rzc{grid-template-columns:1fr}.rzf{border-left:0;border-top:1px solid var(--line2)}
+  .rzp{align-items:center}.rzp>*{width:100%;max-width:620px;box-sizing:border-box}}   /* figure, caption and note centred under the text (Zaid 23 Dec) */
 @media (max-width:760px){
   .rzt{padding:16px 14px 12px}.rzt h3{font-size:16.5px}
   .rzs>div{grid-template-columns:1fr;gap:3px}
   .rzk,.rzk.k3{grid-template-columns:1fr 1fr}.rzk>div:nth-child(3){border-left:0}.rzk>div:nth-child(n+3){border-top:1px solid var(--line)}
   .rzl .rzm{margin-left:0}
   .rzf{padding:12px}
+  .est.e5{grid-template-columns:1fr 1fr}.est.e5>div:nth-child(odd){border-left:0}.est.e5>div:nth-child(3){border-left:0}.est.e5>div:nth-child(4){border-left:1px solid var(--line)}
+  .est.e5>div:last-child{grid-column:span 2}
   .rzo{padding:16px 14px}
   .zh .rzcp{font-size:10px!important;line-height:1.5}
   .zh .rzlk{font-size:13px!important}
@@ -131,18 +137,29 @@ def capt(c):
 def media(p):
     """Media switch: VIDEO (thesis only) | HOW (paper's own workflow diagram) | RESULT (paper's key chart)."""
     k = p["key"]
-    lic = " · CC BY 4.0" if p["kind"] == "j" else ""
+    lic = " · CC BY 4.0" if p["kind"] == "j" else (" · " + p["lic"] if p.get("lic") else "")
     views = []
     if p.get("video"):
         v = R.B[p["video"]]
         views.append(("VIDEO", f'<div class="rzfr rzdk">{VP.panel("res-" + k, f"<video src=\"{v[0]}\" poster=\"{v[1]}\" autoplay muted loop playsinline preload=\"metadata\" aria-label=\"{p['vidcap']}\"></video>", v[0], v[1], p["vidcap"], "STUDY VIDEO")}</div>'
                       f'<p class="rzcp"><b>STUDY VIDEO</b> · {p["vidcap"]}</p>'))
-    lb(f"lb-{k}-how", R.B[p["how"]], p["howcap"])
-    views.append(("HOW", f'<label class="rzfr" for="lb-{k}-how"><img src="{R.B[p["how"]]}" alt="{p["howcap"]}"></label>'
-                  f'<p class="rzcp">{capt(p["howcap"])}{lic}</p>'))
+    if p.get("photo"):    # Zaid 23 Dec: his photo with the poster sits next to the poster
+        lb(f"lb-{k}-pho", R.B[p["photo"]], "Md. Zaid Hossain with the poster at ICECE 2026")
+        views.append(("PHOTO", f'<label class="rzfr rzph" for="lb-{k}-pho"><img src="{R.B[p["photo"]]}" alt="Md. Zaid Hossain with the poster at ICECE 2026"></label>'
+                      f'<p class="rzcp">{capt(p["photocap"])}</p>'))
+    if p.get("poster"):   # conference poster: the top of the poster in the frame, the whole poster in the viewer (zoom to read)
+        lb(f"lb-{k}-pos", R.B[p["poster"]], "Poster: " + p["title"])
+        views.append(("POSTER", f'<label class="rzfr rzps" for="lb-{k}-pos"><img src="{R.B[p["poster_top"]]}" alt="Top of the poster: {p["title"]}"></label>'
+                      f'<p class="rzcp">{capt(p["postercap"])}</p>'))
+    if p.get("how"):
+        lb(f"lb-{k}-how", R.B[p["how"]], p["howcap"])
+        views.append(("HOW", f'<label class="rzfr" for="lb-{k}-how"><img src="{R.B[p["how"]]}" alt="{p["howcap"]}"></label>'
+                      f'<p class="rzcp">{capt(p["howcap"])}{lic}</p>'))
     lb(f"lb-{k}-res", R.B[p["fig"]], p["figcap"])
     views.append(("RESULT", f'<label class="rzfr" for="lb-{k}-res"><img src="{R.B[p["fig"]]}" alt="{p["figcap"]}"></label>'
                   f'<p class="rzcp">{capt(p["figcap"])}{lic}</p><p class="rzlk"><b>WHAT TO SEE</b>{p["look"]}</p>'))
+    for i, (f, cap) in enumerate(p.get("more_figs") or [], 1):   # more figures from the paper: in the viewer only
+        lb(f"lb-{k}-more{i}", R.B[f], cap + lic)
     first = [n for n, _ in views].index(p["open"]) if p.get("open") else 0
     ins = "".join(f'<input type="radio" class="rzr v{i+1}" name="mv-{k}" id="mv-{k}-{i+1}"{" checked" if i == first else ""}>' for i in range(len(views)))
     tabs = '<div class="rztb">' + "".join(f'<label for="mv-{k}-{i+1}" class="rzu{i+1}">{n}</label>' for i, (n, _) in enumerate(views)) + "</div>"
@@ -151,7 +168,11 @@ def media(p):
 
 
 def card(p):
-    links = f'<a href="https://doi.org/{p["doi"]}" target="_blank" rel="noopener">DOI ↗</a>'
+    links = f'<a href="https://doi.org/{p["doi"]}" target="_blank" rel="noopener">DOI ↗</a>' if p.get("doi") else ""
+    if p.get("poster_pdf"):
+        links += f'<a href="{R.B[p["poster_pdf"]]}" target="_blank" rel="noopener">POSTER PDF ↗</a>'
+    for lab, url in p.get("links") or []:
+        links += f'<a href="{url}" target="_blank" rel="noopener">{lab}</a>'
     if p["kind"] == "j":
         links += f'<a href="https://doi.org/{p["doi"]}" target="_blank" rel="noopener">FULL TEXT · OPEN ACCESS ↗</a>'
     if p.get("pdf"):
@@ -159,7 +180,7 @@ def card(p):
     met = f'<span class="rzm">IF<b>{p["metric"][0]}</b> &nbsp; CITESCORE<b>{p["metric"][1]}</b></span>' if p["metric"] else ""
     abst = (f'<details class="rzab"><summary>ABSTRACT <i>+</i></summary><p>{p["abstract"]}</p></details>' if p.get("abstract") else "")
     return f"""
-      <article class="rzc">
+      <article class="rzc" id="{p['key']}">
         <div class="rzt">
           <div class="rztg">{tagline(p)}</div>
           <h3>{p['title']}</h3>
@@ -213,10 +234,15 @@ def page_body():
            + P.sub("--r12", "1.2", f"IN PROGRESS · {no}", "".join(ongoing(o) for o in R.ONGOING))
            + f'<p class="rzth">IF · Journal Impact Factor (JCR) &nbsp;·&nbsp; CITESCORE · Scopus &nbsp;·&nbsp; <b>2026 releases</b></p>')
     nc = sum(p["kind"] == "c" for p in R.PAPERS)
-    ong = (P.head("02", "CONFERENCE PAPERS", f"{W[nc]} papers, 2025", "ong")
-           + P.sub("--r21", "2.1", f"PUBLISHED · {nc}", cf))
+    # Zaid 23 Dec: ICECE 2026 presented, its IEEE Xplore record not out yet: its own sub-section above the published ones
+    cp = [p for p in R.PAPERS if p["kind"] == "c" and not p.get("doi")]
+    cf = "".join(card(p) for p in R.PAPERS if p["kind"] == "c" and p.get("doi"))
+    yrs = sorted({p["year"] for p in R.PAPERS if p["kind"] == "c"})
+    ong = (P.head("02", "CONFERENCE PAPERS", f"{W[nc]} papers, {' and '.join(yrs)}", "ong")
+           + (P.sub("--r21", "2.1", f"PRESENTED · IN PRESS · {len(cp)}", "".join(card(p) for p in cp)) if cp else "")
+           + P.sub("--r22" if cp else "--r21", "2.2" if cp else "2.1", f"PUBLISHED · {nc - len(cp)}", cf))
     nav = [("--q1", "pub", "01", "JOURNAL PAPERS", [("--r11", "1.1", "Published"), ("--r12", "1.2", "In progress")]),
-           ("--q2", "ong", "02", "CONFERENCE PAPERS", [("--r21", "2.1", "Published")])]
+           ("--q2", "ong", "02", "CONFERENCE PAPERS", ([("--r21", "2.1", "Presented"), ("--r22", "2.2", "Published")] if cp else [("--r21", "2.1", "Published")]))]
     idx = '<nav class="eix" aria-label="On this page"><span class="ixh">ON THIS PAGE</span>'
     for k, (tl, hid, n, lab, subs) in enumerate(nav):
         on = " ion" if k == 0 else ""
@@ -229,10 +255,11 @@ def page_body():
                    for tl, hid, body in (("--q1", "pub", pub), ("--q2", "ong", ong)))
     return f"""
     <div class="epz">
-      <div class="eph"><div class="crumb">HOME / RESEARCH</div><h1 class="h1">Research</h1>
+      <div class="eph"><div class="crumb"><a href="#">HOME</a> / RESEARCH</div><h1 class="h1">Research</h1>
         <p>Ergonomics and worker safety in garment factories, operations on RMG sewing lines, and machine learning for industrial decisions. Each study below says what was asked, how it was done and what was found.</p></div>
-      <div class="est"><div><b>4</b><span>published papers</span></div><div><b>2</b><span>Q1 journal papers</span></div>
-        <div><b>2</b><span>as first author</span></div><div><b>{len(R.ONGOING)}</b><span>in progress</span></div></div>
+      <div class="est e5"><div><b>{len(R.PAPERS) - len(cp)}</b><span>published papers</span></div><div><b>{len(cp)}</b><span>in press</span></div>
+        <div><b>{sum("Q1" in p["tags"] for p in R.PAPERS)}</b><span>Q1 journal papers</span></div>
+        <div><b>{sum("1ST AUTHOR" in p["tags"] for p in R.PAPERS)}</b><span>as first author</span></div><div><b>{len(R.ONGOING)}</b><span>in progress</span></div></div>
       <div class="rzl" style="margin-top:14px"><a href="https://orcid.org/0009-0003-3301-3609" target="_blank" rel="noopener">ORCID ↗</a><a href="https://scholar.google.com/citations?user=Fu6JmxIAAAAJ" target="_blank" rel="noopener">GOOGLE SCHOLAR ↗</a><a href="https://www.researchgate.net/profile/Md-Zaid-Hossain" target="_blank" rel="noopener">RESEARCHGATE ↗</a></div>
       <div class="edw rzw">{idx}<div>{secs}</div></div>
       {"".join(LB)}

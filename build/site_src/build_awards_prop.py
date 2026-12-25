@@ -252,7 +252,7 @@ def page_body():
                    for tl, hid, b in (("--a1", "comp", comp), ("--a2", "cert", cert)))
     return f"""
     <div class="epz">
-      <div class="eph"><div class="crumb">HOME / AWARDS</div><h1 class="h1">Awards</h1>
+      <div class="eph"><div class="crumb"><a href="#">HOME</a> / AWARDS</div><h1 class="h1">Awards</h1>
         <p>CAD competitions won at KUET, BUET and AUST, a scholarship from ISCEA's global case competition, and certifications in CAD, supply chain, data and quality, each shown with its certificate.</p></div>
       <div class="est"><div><b>{n_champ}</b><span>times champion</span></div><div><b>70 %</b><span>ISCEA scholarship</span></div>
         <div><b>{n_cert}</b><span>certifications</span></div><div><b>{n_course}</b><span>courses</span></div></div>
