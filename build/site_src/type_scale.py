@@ -83,5 +83,6 @@ def apply(html):
     import eyebrow_r16 as E16              # section numbers and the About mark (round 16 proposal, env ZH_R16=1, 2 or 3)
     import index_r17 as I17                # ON THIS PAGE index on phones and tablets (round 17 proposal, env ZH_R17=A or B)
     import symbols_r19 as S19              # list and filter symbols on labels (round 19 proposal, env ZH_R19=1)
+    import projects_r20 as P20             # Projects filter and search work (round 20, accepted 25 Dec)
     import speed as PS                     # speed: FIG. A in two layers, short map outlines (25 Dec)
-    return PS.apply(S19.apply(I17.apply(E16.apply(H15.apply(HR.apply(TK.apply(VP.inject(SX.mark_current(h)))))))))
+    return PS.apply(P20.apply(S19.apply(I17.apply(E16.apply(H15.apply(HR.apply(TK.apply(VP.inject(SX.mark_current(h))))))))))
