@@ -129,8 +129,10 @@
         c.checked = false; c.dispatchEvent(new Event("change", { bubbles: true }));
       });
       document.querySelectorAll("input.ssr:checked").forEach(function (r) {
-        var x = document.getElementById(r.name + "-x");
-        if (x && x !== r) x.checked = true;
+        // a photo of an album with an overview goes back to the overview; the overview (or any other viewer) closes
+        var g = /^\d+$/.test(r.id.split("-").pop()) && document.getElementById(r.name + "-g");
+        var x = g || document.getElementById(r.name + "-x");
+        if (x && x !== r) { x.checked = true; x.dispatchEvent(new Event("change", { bubbles: true })); }
       });
     }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -187,6 +189,104 @@
       if (im) im.loading = "eager";
     });
   });
+  // album filmstrip: keep the current photo's small copy in view (Zaid chose overview and filmstrip, 23 Dec)
+  document.addEventListener("change", function (e) {
+    var r = e.target;
+    if (!r.classList || !r.classList.contains("ssph")) return;
+    var fs = r.parentElement.querySelector(".ssfs"), lab = fs && fs.children[+r.id.split("-").pop()];
+    if (lab) setTimeout(function () { lab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }, 30);
+  });
+  /* ---------- 6b. zoom in an open slideshow photo (Zaid, 23 Dec) ----------
+     + and − buttons (and the + − 0 keys), the mouse wheel, a double click (2.5x at that point, again to fit),
+     drag to move a zoomed photo, two fingers to pinch on a phone. A single click on the photo still goes to the next one
+     (after a short wait, so a double click can zoom instead); while zoomed it does nothing and swipes do not change photos. */
+  var Z = { s: 1, x: 0, y: 0, img: null };
+  function zImg() {
+    var o = Array.prototype.find.call(document.querySelectorAll("input.ssr:checked"), function (r) { return !/-x$/.test(r.id); });
+    if (!o) return null;
+    var sl = o.parentElement.querySelectorAll(".sss")[+o.id.split("-").pop()];
+    return sl ? sl.querySelector("figure img") : null;
+  }
+  function zSet(im, s, x, y) {
+    s = Math.min(5, Math.max(1, s));
+    if (s === 1) { x = 0; y = 0; }
+    else {
+      var mx = im.offsetWidth * (s - 1) / 2, my = im.offsetHeight * (s - 1) / 2;
+      x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    }
+    if (Z.img && Z.img !== im) { Z.img.style.transform = ""; Z.img.classList.remove("zz"); }
+    Z = { s: s, x: x, y: y, img: im };
+    im.style.transform = s === 1 ? "" : "translate(" + x + "px," + y + "px) scale(" + s + ")";
+    im.classList.toggle("zz", s > 1);
+  }
+  function zReset() { if (Z.img) { Z.img.style.transform = ""; Z.img.classList.remove("zz"); } Z = { s: 1, x: 0, y: 0, img: null }; }
+  function zStep(f) { var im = zImg(); if (im) zSet(im, (Z.img === im ? Z.s : 1) * f, Z.img === im ? Z.x : 0, Z.img === im ? Z.y : 0); }
+  document.addEventListener("change", function (e) { if (e.target.classList && e.target.classList.contains("ssr")) zReset(); });
+  document.addEventListener("keydown", function (e) {
+    if (!zImg()) return;
+    if (e.key === "+" || e.key === "=") { zStep(1.5); e.preventDefault(); }
+    else if (e.key === "-") { zStep(1 / 1.5); e.preventDefault(); }
+    else if (e.key === "0") { zReset(); e.preventDefault(); }
+  });
+  var dragged = false;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ssq");
+    if (b) { e.preventDefault(); var z = +b.getAttribute("data-z"); if (z === 0) zReset(); else zStep(z > 0 ? 1.5 : 1 / 1.5); return; }
+    var lab = e.target.closest && e.target.closest(".sss figure > label");
+    if (!lab) return;
+    e.preventDefault();
+    if (dragged) { dragged = false; return; }
+    if (Z.s > 1) return;
+    if (lab._t) { clearTimeout(lab._t); lab._t = null; return; }
+    lab._t = setTimeout(function () {
+      lab._t = null;
+      var r = document.getElementById(lab.htmlFor);
+      if (r) { r.checked = true; r.focus({ preventScroll: true }); r.dispatchEvent(new Event("change", { bubbles: true })); }
+    }, 260);
+  }, true);
+  document.addEventListener("dblclick", function (e) {
+    var im = e.target.closest && e.target.closest(".sss figure img");
+    if (!im) return;
+    e.preventDefault();
+    if (Z.s > 1 && Z.img === im) { zReset(); return; }
+    var r = im.getBoundingClientRect(), cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2;
+    zSet(im, 2.5, -cx * 1.5, -cy * 1.5);
+  });
+  document.addEventListener("wheel", function (e) {
+    var im = e.target.closest && e.target.closest(".sss figure img");
+    if (!im) return;
+    e.preventDefault();
+    zSet(im, (Z.img === im ? Z.s : 1) * (e.deltaY < 0 ? 1.2 : 1 / 1.2), Z.img === im ? Z.x : 0, Z.img === im ? Z.y : 0);
+  }, { passive: false });
+  var drag = null;
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "touch") return;
+    var im = e.target.closest && e.target.closest(".sss figure img");
+    if (!im || Z.img !== im || Z.s <= 1) return;
+    e.preventDefault(); drag = { x: e.clientX, y: e.clientY, ox: Z.x, oy: Z.y };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true;
+    zSet(Z.img, Z.s, drag.ox + dx, drag.oy + dy);
+  });
+  document.addEventListener("pointerup", function () { drag = null; setTimeout(function () { dragged = false; }, 0); });
+  function tDist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  var tz = null;
+  document.addEventListener("touchstart", function (e) {
+    var im = e.target.closest && e.target.closest(".sss figure img");
+    if (!im) return;
+    if (e.touches.length === 2) tz = { d: tDist(e.touches), s: Z.img === im ? Z.s : 1, im: im, ox: Z.x, oy: Z.y };
+    else if (e.touches.length === 1 && Z.img === im && Z.s > 1) tz = { px: e.touches[0].clientX, py: e.touches[0].clientY, ox: Z.x, oy: Z.y, im: im };
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!tz) return;
+    if (e.touches.length === 2 && tz.d) { e.preventDefault(); zSet(tz.im, tz.s * tDist(e.touches) / tz.d, tz.ox, tz.oy); }
+    else if (e.touches.length === 1 && tz.px !== undefined) { e.preventDefault(); dragged = true; zSet(tz.im, Z.s, tz.ox + e.touches[0].clientX - tz.px, tz.oy + e.touches[0].clientY - tz.py); }
+  }, { passive: false });
+  document.addEventListener("touchend", function (e) { if (!e.touches.length) { tz = null; setTimeout(function () { dragged = false; }, 50); } });
+
   /* ---------- 7. phone: Back closes an open viewer, swipe moves through a slideshow ---------- */
   var OVERLAY = "input.elbc:checked, input.vpc:checked, input.rtc:checked, #mnx:checked";
   function openSlides() {
@@ -207,6 +307,9 @@
   });
   window.addEventListener("popstate", function () {
     if (!pushed) return;
+    // Back on a photo of an album with an overview goes to the overview first
+    var ph = openSlides().filter(function (r) { return /^\d+$/.test(r.id.split("-").pop()) && document.getElementById(r.name + "-g"); })[0];
+    if (ph) { var g = document.getElementById(ph.name + "-g"); g.checked = true; history.pushState({ zhViewer: 1 }, ""); return; }
     pushed = false; closingByBack = true; closeAll();
     setTimeout(function () { closingByBack = false; }, 0);
   });
@@ -217,6 +320,7 @@
   }, { passive: true });
   document.addEventListener("touchend", function (e) {
     if (tx === null) return;
+    if (Z.s > 1 || e.touches.length) { tx = null; return; }      // zoomed or pinching: no photo change
     var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     var open = openSlides()[0]; if (!open) return;
